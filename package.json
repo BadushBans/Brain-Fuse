@@ -8,6 +8,7 @@
     "build": "vite build && node scripts/postbuild.mjs",
     "preview": "vite preview",
     "context": "bash scripts/context.sh",
+    "route": "bash scripts/route.sh",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

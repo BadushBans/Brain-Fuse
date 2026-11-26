@@ -47,6 +47,21 @@ Next: **S4 "First real send"** (2026-11-30 → 2026-12-06), **S5 "Server truth"*
 | **Craft** | Design system, type, motion, accessibility, mobile, print | `src/styles.css`, `components/`, `pages/app/ui.tsx` | WCAG AA on every route; console works one-handed at 390 px |
 | **Reality Check** | Independent QA from the three personas; regression flows | Browser passes, `MEMORY.md` log | Every release audited from all three lenses before it ships |
 
+### What each role refuses
+
+An affirmative mandate expands; a refusal terminates. Each role carries one, and it is the half
+that keeps the other half honest.
+
+| Agent | Refuses |
+|---|---|
+| **Observer** | Inventing a finding to look useful. Clean reads "clean". |
+| **Retention Analyst** | Publishing a number whose source it cannot name. |
+| **Curriculum Smith** | Adding a layer or a title variant without an eval that shows it helps. |
+| **Delivery Warden** | Marking a channel `connected` before a real receipt exists. |
+| **Trust & Evidence** | Rewriting history to tidy a report. |
+| **Craft** | Shipping anything larger than the question asked, or a change it has not looked at. |
+| **Reality Check** | Signing off a route it has not loaded at 390 px and at 1440 px. |
+
 ## 4. Handoff contract
 
 Every handoff is a single message containing four things — no standup, no document:
@@ -74,3 +89,44 @@ evidence — with no demo data in the path and no unlabelled number on screen.
 
 Until then, every screen must say which link is simulated. The Atlas exists so that answer takes
 one page, not a meeting.
+
+---
+
+## 7. The board (one card per agent, ordered by what is unblocked)
+
+Cards are the delegation packet: acceptance first, budget second, the blocker question third.
+A card with no acceptance line is a wish.
+
+**B1 · Recipe eval set** — *Curriculum Smith* · **unblocked today**
+Acceptance: 10 subjects × 3 blind reviewers, scored on the seven rules; the scores are committed
+as a table before any v3.2 change. Budget: 1 script, 1 doc. Question: none.
+Start here because it needs no credentials and it is the only card that makes the method
+*measured* rather than asserted.
+
+**B2 · Email adapter** — *Delivery Warden*
+Acceptance: `POST /api/deliver` with `RESEND_API_KEY` and `MAIL_FROM` set returns a provider id,
+and the audit row reads `delivered` with that id. Budget: 3 files (`adapters/email.ts`, worker
+route, one audit assertion). Question: which sending domain is verified?
+
+**B3 · Length previews** — *Craft* · **unblocked today**
+Acceptance: the composer shows the message cut at the channel's own limit (SMS 320, WhatsApp
+1024) before send. Budget: 1 component. Question: none.
+
+**B4 · Audit pagination** — *Craft* · **unblocked today**
+Acceptance: 436 rows render as pages of 50 with the export unchanged. Budget: 1 file. Question: none.
+
+**B5 · Server truth** — *Trust & Evidence* · blocked on a D1 binding and a deploy key
+Acceptance: two orgs cannot see each other's data; the sign-off gate is enforced server-side;
+removing an approval after a send does not rewrite the log. Budget: schema + 2 routes + auth.
+Question: is the production deploy key set, or does this run against a local D1 first?
+
+**B6 · Platform decision: PWA now, native later** — *Killian* · **decision, not a build**
+Recommendation: stay a web app with install-to-home-screen, a share target and offline caching
+of tomorrow's lesson. The promise is "no app to install"; a store listing contradicts the one
+line the buyer remembers, adds review latency to every copy change, and native buys nothing the
+learner needs in two minutes a day. Reverse the decision if day-30 recall for a cohort without
+push notifications falls more than 10 points below a cohort with them — that is the only
+evidence that would justify the store.
+
+**Order of work:** B1 → B3 → B4 → B2 → B6 review → B5. The unblocked cards ship first; nothing
+waits on a key it does not have to.

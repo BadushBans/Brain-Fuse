@@ -3,7 +3,7 @@
 Read this file first. It is the shortest path back to a working session: current state,
 where the detail lives, and what to do next. Detail belongs in `docs/`, not here.
 
-Last updated: 2026-11-26 · session 3
+Last updated: 2026-11-26 · session 4
 
 ---
 
@@ -26,6 +26,8 @@ Last updated: 2026-11-26 · session 3
 - Update this file in the **same commit** as the code it describes.
 - Commit at the end of every meaningful batch: `git add -A && git commit`. Git is the backup.
 - Never claim a check passed unless it ran in this session and its exit status was 0.
+- **Route before acting:** `bun run route "task"` names the route, the read budget and the stop
+  rule. `AGENTS.md` is the protocol; the board is `docs/AGENT-WORKFLOW.md` §7.
 - Numbers on screen must be traceable to an event or labelled modelled. The Observer
   (`/app/atlas`) enforces this; run it before declaring anything done.
 
@@ -68,6 +70,8 @@ pattern matches your own shell; kill the recorded PID only.
 API: `GET /api/health`, `/api/channels`, `/api/recipe` (version + layer names; the prompt text
 never leaves the server), `POST /api/pilot`.
 
+Before work: `bun run route "the task"` — route, first call, budget, stop rule.
+
 ## 6. Limits (say them out loud)
 
 - No channel is wired: no Meta business, no Azure bot, no provider keys. Delivery is modelled
@@ -80,6 +84,7 @@ never leaves the server), `POST /api/pilot`.
 
 - **S1** — Rebuilt the starter as Imprint: tokens, copy, marketing, manager console, worker routes.
 - **S2** — Memory + plan; three-persona audit; fixed mobile overflow, hero overlap, unstable ids and the fake sign-off gate; added learner surface, provenance, print CSS, skip link.
+- **S4** — Protocol instead of improvisation: `AGENTS.md` (route / budget / stop rule, the root-cause ladder, the delegation packet), `bun run route`, a refusal per agent, and the board B1–B6 with B1/B3/B4 unblocked. Trigger: a 100 KB archive task took four read rounds and duplicated the repo.
 - **S3** — Recipe v3.1.0 (7 layers, seeded angles, rotated answers), 7-adapter channel registry with `/api/channels` + `/api/recipe`, Observer agent and `/app/atlas`, memory rewritten for low-cost upkeep, docs for workflow/recipe/design/channels. The Observer found and we fixed three of S3's own defects: a non-coprime stride repeating titles, a fixed answer position in the seeded campaign, and the owner counted as an audit orphan.
 
 ## 8. Next actions (ordered)
@@ -90,6 +95,9 @@ never leaves the server), `POST /api/pilot`.
 3. **Recipe eval set** — 10 subjects, blind review, so v3.2 is a measured change, not a taste one.
 4. Backlog: audit pagination (436 rows), disabled-button contrast (fixed in S3), SMS/email
    message-length previews.
+
+Items 3, and the two backlog items, need no credentials — they are unblocked today and are
+cards B1, B3 and B4. Nothing waits on a key it does not have to.
 
 ## 9. Persona cast (fixed names)
 
