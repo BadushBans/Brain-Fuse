@@ -581,13 +581,21 @@ function buildSeed(): Workspace {
     },
   ]
 
+  // Deterministic ids: a campaign URL has to survive a reload, a shared link
+  // and a second tab. Generated ids would change on every page load.
+  const stable = campaigns.map((c, ci) => ({
+    ...c,
+    id: `camp-${ci + 1}`,
+    modules: c.modules.map((m, mi) => ({ ...m, id: `mod-${ci + 1}-${mi + 1}` })),
+  }))
+
   return {
     org: 'Northwind Ops',
     owner: 'Maya Andersen',
     ownerRole: 'Head of Operations',
     members,
-    campaigns,
-    log: seedLog(members, campaigns),
+    campaigns: stable,
+    log: seedLog(members, stable),
   }
 }
 
@@ -743,24 +751,37 @@ function insertAfter(modules: Module[], index: number, mod: Module): Module[] {
   return [...modules.slice(0, index + 1), mod, ...modules.slice(index + 1)].map((m, i) => ({ ...m, day: i + 1 }))
 }
 
-export function recordRecall(w: Workspace, campaignId: string, moduleId: string, correct: boolean): Workspace {
+/** A reply moves that person's recall, so the report reflects the answer. */
+function withReply(members: Member[], name: string, correct: boolean): Member[] {
+  return members.map((m) => {
+    if (m.name !== name) return m
+    const latest =
+      m.latest === null
+        ? Math.min(100, Math.max(m.baseline, correct ? 55 : m.baseline))
+        : Math.min(100, Math.max(0, m.latest + (correct ? 4 : -5)))
+    return { ...m, replies: m.replies + 1, latest }
+  })
+}
+
+export function recordRecall(w: Workspace, campaignId: string, moduleId: string, correct: boolean, learner?: string): Workspace {
   const at = new Date().toISOString()
   const campaign = w.campaigns.find((c) => c.id === campaignId)
   const mod = campaign?.modules.find((m) => m.id === moduleId)
   if (!campaign || !mod) return w
+  const who = learner ?? w.members[0]?.name ?? 'A learner'
   const events: AuditEvent[] = [
     {
       id: uid('ev'),
       at,
       event: 'answered',
-      member: w.members[0]?.name ?? 'A learner',
+      member: who,
       day: mod.day,
       channel: campaign.channel,
       detail: correct ? 'Recall check: correct' : 'Recall check: incorrect — reteach queued',
     },
   ]
 
-  if (correct) return { ...w, log: [...events, ...w.log] }
+  if (correct) return { ...w, members: withReply(w.members, who, true), log: [...events, ...w.log] }
 
   const reteach: Module = {
     id: uid('mod'),
@@ -783,6 +804,7 @@ export function recordRecall(w: Workspace, campaignId: string, moduleId: string,
 
   return {
     ...w,
+    members: withReply(w.members, who, false),
     campaigns: w.campaigns.map((c) =>
       c.id !== campaignId ? c : { ...c, days: c.days + 1, modules: insertAfter(c.modules, c.modules.findIndex((m) => m.id === moduleId), reteach) },
     ),
@@ -793,6 +815,9 @@ export function recordRecall(w: Workspace, campaignId: string, moduleId: string,
 export function sendNext(w: Workspace, campaignId: string): Workspace {
   const campaign = w.campaigns.find((c) => c.id === campaignId)
   if (!campaign) return w
+  // The gate is real: no curriculum sign-off, no delivery. Approving modules on
+  // their own is a draft state, not permission to message the team.
+  if (!campaign.review) return w
   const mod = campaign.modules.find((m) => m.status === 'approved')
   if (!mod) return w
   const at = new Date().toISOString()

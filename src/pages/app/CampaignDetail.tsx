@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, Check, CircleAlert, RotateCcw, Send, ShieldCheck, Sparkles, Users } from 'lucide-react'
+import { ArrowLeft, Check, CircleAlert, Eye, RotateCcw, Send, ShieldCheck, Sparkles, Users } from 'lucide-react'
 
 import { Badge } from '../../components/Badge'
 import { Button } from '../../components/Button'
@@ -69,13 +69,16 @@ export function CampaignDetail({ id }: { id: string }) {
           <Link href="/app/campaigns" className="btn btn-ghost btn-sm">
             <ArrowLeft className="size-3.5" aria-hidden /> All campaigns
           </Link>
+          <Link href={`/l/${campaign.id}/${next?.id ?? campaign.modules[0]?.id ?? ''}`} className="btn btn-ghost btn-sm">
+            <Eye className="size-3.5" aria-hidden /> Learner view
+          </Link>
           <Button variant="glass" size="md" onClick={() => setW(approveAll(w, campaign.id))} disabled={drafts.length === 0} icon={<Check className="size-4" />}>
             Approve {drafts.length || 'all'} drafts
           </Button>
-          <Button
+                    <Button
             variant="leaf"
             size="md"
-            disabled={!next}
+            disabled={!next || !campaign.review}
             icon={<Send className="size-4" />}
             onClick={() => {
               setW(sendNext(w, campaign.id))
@@ -97,6 +100,9 @@ export function CampaignDetail({ id }: { id: string }) {
                 <p className="mt-1.5 text-[14px] leading-relaxed text-muted">
                   {approved.length} of {campaign.modules.length} modules are approved. {campaign.review ? 'A reviewer has signed off the curriculum.' : 'No reviewer has signed off this curriculum yet.'}
                 </p>
+                {!campaign.review && (
+                  <p className="mt-2 text-[12.5px] leading-relaxed text-day">Sending stays locked until a named reviewer signs the curriculum off below. Approving modules on their own is not permission to message the team.</p>
+                )}
               </div>
               <div className="flex gap-2">
                 {(['direct', 'warm', 'playful'] as Tone[]).map((t) => (

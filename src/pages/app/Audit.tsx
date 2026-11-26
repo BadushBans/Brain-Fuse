@@ -71,7 +71,7 @@ export function Audit() {
         </Button>
       </PageHeader>
 
-      <div className="grid gap-5 p-5 sm:p-8 lg:p-10">
+      <div className="grid min-w-0 gap-5 p-5 sm:p-8 lg:p-10">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Stat label="Events on record" value={w.log.length} sub="append-only, newest first" />
           <Stat label="Messages sent" value={counts.sent} sub="across every campaign" />

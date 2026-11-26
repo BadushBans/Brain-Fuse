@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { Download, Printer, TrendingUp } from 'lucide-react'
 
+import { Badge } from '../../components/Badge'
 import { Button } from '../../components/Button'
 import { useToast } from '../../components/Toast'
 import {
@@ -51,7 +52,7 @@ export function Report() {
         </div>
       </PageHeader>
 
-      <div className="grid gap-5 p-5 sm:p-8 lg:p-10">
+      <div className="grid min-w-0 gap-5 p-5 sm:p-8 lg:p-10">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Stat label="Baseline" value={pct(m.baseline)} sub="before the first lesson" />
           <Stat label="Latest recall" value={pct(m.latest)} sub="most recent checkpoint" tone="leaf" />
@@ -145,11 +146,29 @@ export function Report() {
           </div>
         </Panel>
 
-        <p className="rounded-[14px] border border-line bg-panel-2 px-4 py-3 text-[11.5px] leading-relaxed text-faint">
-          Demo data. The workspace, report and audit trail are local to this browser; nothing is sent to a server. Wire these numbers to D1 before quoting them to a customer.
-        </p>
+        <Panel title={<span className="text-[14px] font-medium">Where these numbers come from</span>}>
+          <dl className="grid gap-4 sm:grid-cols-3">
+            <Provenance tone="leaf" label="Observed" body="Recall answers, sends and reads, as they happen. Every row of this is an audit event you can export." />
+            <Provenance tone="day" label="Modelled" body="Hours saved and the return above. Your assumptions, editable — argue with them, not with the conclusion." />
+            <Provenance tone="neutral" label="Seeded" body="The Northwind Ops workspace and its history ship with the demo. Your team replaces it on day one." />
+          </dl>
+          <p className="mt-4 border-t border-line pt-3 text-[11.5px] leading-relaxed text-faint">
+            The workspace, report and audit trail live in this browser only; nothing is sent to a server. Wire these numbers to a database before quoting them to a customer.
+          </p>
+        </Panel>
       </div>
     </>
+  )
+}
+
+function Provenance({ tone, label, body }: { tone: 'leaf' | 'day' | 'neutral'; label: string; body: string }) {
+  return (
+    <div className="min-w-0">
+      <dt>
+        <Badge tone={tone}>{label}</Badge>
+      </dt>
+      <dd className="mt-2 text-[12.5px] leading-relaxed text-muted">{body}</dd>
+    </div>
   )
 }
 

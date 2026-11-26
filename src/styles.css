@@ -276,6 +276,23 @@
   }
 }
 
+/* The recall report and audit trail get printed or saved as PDF and forwarded,
+   so the frame drops out and the numbers keep the page. */
+@media print {
+  body { background: #fff; }
+  aside,
+  nav[aria-label='Workspace'],
+  header.sticky,
+  .print-hide { display: none !important; }
+  main { padding: 0 !important; }
+  .shadow-card,
+  .shadow-float,
+  .shadow-glass { box-shadow: none !important; }
+  .rounded-\[18px\],
+  .rounded-\[22px\] { break-inside: avoid; }
+  a[href]::after { content: ''; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

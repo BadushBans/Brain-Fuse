@@ -19,7 +19,7 @@ export function PageHeader({ title, lede, children }: { title: ReactNode; lede?:
 
 export function Panel({ title, action, children, className, flush }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; flush?: boolean }) {
   return (
-    <section className={cx('rounded-[18px] border border-line bg-panel shadow-card', className)}>
+    <section className={cx('min-w-0 rounded-[18px] border border-line bg-panel shadow-card', className)}>
       {(title || action) && (
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3.5">
           {typeof title === 'string' ? <h2 className="text-[14px] font-medium">{title}</h2> : title}

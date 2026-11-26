@@ -48,19 +48,22 @@ export function Home() {
             </dl>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[420px] lg:mr-0">
-            <div className="absolute -left-4 top-8 z-10 hidden w-[190px] rounded-[14px] border border-line bg-panel p-3 shadow-float sm:block">
-              <p className="eyebrow flex items-center gap-1.5">
-                <Sparkles className="size-3 text-day" aria-hidden /> Day 30 recall
+          <div className="mx-auto w-full max-w-[420px] lg:mr-0">
+            <div className="mb-3 grid grid-cols-[auto_1fr] items-center gap-4 rounded-[14px] border border-line bg-panel px-4 py-3 shadow-card">
+              <div>
+                <p className="eyebrow flex items-center gap-1.5">
+                  <Sparkles className="size-3 text-day" aria-hidden /> Day 30 recall
+                </p>
+                <p className="mt-1.5 font-display text-[28px] leading-none">61%</p>
+              </div>
+              <p className="border-l border-line pl-4 text-[11px] leading-snug text-muted">
+                Up from a 29% baseline on the same three questions.
               </p>
-              <p className="mt-1.5 font-display text-[30px] leading-none">61%</p>
-              <p className="mt-1 text-[11px] leading-snug text-muted">up from a 29% baseline on the same three questions</p>
             </div>
-            <div className="absolute -right-2 bottom-10 z-10 hidden items-center gap-2 rounded-full border border-line bg-panel px-3 py-2 shadow-float sm:flex">
-              <ShieldCheck className="size-4 text-leaf-text" aria-hidden />
-              <span className="text-[11.5px] font-medium">Reviewed before sending</span>
-            </div>
-            <LessonMessage module={lesson} channel="whatsapp" totalDays={9} className="relative" />
+            <LessonMessage module={lesson} channel="whatsapp" totalDays={9} />
+            <p className="mt-3 flex items-center justify-center gap-2 text-[11.5px] font-medium text-soft">
+              <ShieldCheck className="size-4 text-leaf-text" aria-hidden /> Reviewed by a manager before sending
+            </p>
           </div>
         </Container>
       </section>

@@ -65,11 +65,15 @@ See `docs/PRODUCT-PLAN.md` for the full brief and acceptance criteria. Order is 
 
 - [x] P0 · Foundation: brand tokens, B2B landing page, manager console, retention report, ROI,
       adaptive second-pass, append-only audit log, per-module approval + sign-off gate.
-- [ ] P1 · Trust surface: real empty states, keyboard/focus order, honest numbers, mobile layout.
-- [ ] P2 · Measure honestly: separate "modelled" from "observed" data everywhere.
-- [ ] P3 · Learner loop: a read-only learner page per sequence (shareable link) with recall capture.
-- [ ] P4 · Channel truth: WhatsApp/Teams message preview + delivery-state labels instead of fakes.
-- [ ] P5 · Persistence path: D1 schema + `@freebuff/auth` for real multi-user accounts.
+- [x] P1 · Trust surface: mobile tables, hero overlap, print styles, skip link, stable campaign ids.
+- [x] P2 · Measure honestly: observed / modelled / seeded provenance stated on the report.
+- [x] P3 · Learner loop: `/l/:campaignId/:moduleId` — narration, recall answer, second pass,
+      answer written to the workspace (replies, recall, audit).
+- [ ] P4 · Channel truth: WhatsApp/Teams adapters. No real send yet (see §6) — this is Phase 1 in
+      `docs/PRODUCT-PLAN.md`, along with learner tokens and a reply webhook.
+- [ ] P5 · Persistence path: D1 schema + `@freebuff/auth` (Phase 2), roles owner/reviewer/auditor,
+      server-side enforcement of approval and sign-off.
+- [ ] P6 · Backlog polish: audit pagination (436 events render at once), disabled-button contrast.
 
 ---
 
@@ -77,9 +81,12 @@ See `docs/PRODUCT-PLAN.md` for the full brief and acceptance criteria. Order is 
 
 ```bash
 export PATH="$HOME/.bun/bin:$PATH"
-__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=<preview-host> \
-  setsid nohup bunx vite --host 0.0.0.0 --port 3000 > /tmp/imprint-dev.log 2>&1 &
+./scripts/dev-preview.sh 3000      # writes /tmp/imprint-dev.pid, log /tmp/imprint-dev.log
 ```
+The script allows both preview hostnames (`*.agent37.app` and `*.freebuff.site`); the preview
+proxy presents the `freebuff.site` Host header, so allow it explicitly. **Never** stop the
+server with `pkill -f vite` — the pattern matches your own shell and kills the session. Use the
+recorded PID.
 Checks: `bun run typecheck`, `bun run build`. Preview: `cloud_show_dev_server 3000`.
 The Vite config default port is 5333; the preview overrides to 3000.
 
@@ -99,5 +106,27 @@ The Vite config default port is 5333; the preview overrides to 3000.
 - **2026-11-26 · S1** — Rebuilt the starter as Imprint: brand tokens, all marketing copy, B2B
   landing, manager console (dashboard, campaigns, campaign detail, team, report, audit), worker
   routes, deleted the old student surface. Typecheck + build green.
-- **2026-11-26 · S2** — Added `MEMORY.md`, committed the S1 tree, ran the three-persona browser
-  audit, and put Killian Vos (persona 3) in the product-owner seat. See §8.
+- **2026-11-26 · S2** — Added `MEMORY.md` and `docs/PRODUCT-PLAN.md`, committed the S1 tree.
+  Ran the three-persona browser audit (3 passes, 1440 + 390 px, every route). Fixed: mobile
+  overflow on Team/Report/Audit (missing `min-w-0`), hero stat card covering the lesson,
+  **unstable seeded campaign ids** (deep links 404'd), and the sign-off gate that the UI only
+  pretended to enforce. Added the learner surface `/l/:campaignId/:moduleId` (narration, recall
+  capture, second pass, writes recall + audit), report provenance, print styles, skip link.
+  Verified in a real browser: gate holds through 14 approvals until sign-off, send moves the
+  campaign to `live`, a wrong answer inserts a second pass and grows the audit log.
+  `typecheck` and `build` both exit 0. Killian Vos is now product owner; agent roster and the
+  four-phase launch plan are in `docs/PRODUCT-PLAN.md`.
+
+## 8. Personas (fixed cast — use the same names next time)
+
+- **Aurelian Kade** — founder/CEO. Wedge → loop → compounding asset. Verdict: fundable, not yet
+  defensible. Wants the loop closed and every number auditable.
+- **Tobias Rehn** — ops manager, 60 staff, three years of abandoned learning tools. Judges in the
+  first 90 seconds and asks "does it survive week two?". Wants to open the real message on his
+  phone and watch the report move.
+- **Killian Vos** — 21 years senior designer/engineer at Apple, now PM on Vision Pro. Product
+  owner with all approvals. "The learner page is the product; the console is the packaging."
+  All three are rated 9/10 on observation, vision and deduction.
+
+Next session: start from §4 P4 (channel truth) unless the user asks for something else, and
+re-read `docs/PRODUCT-PLAN.md` §4 for the acceptance criteria.

@@ -19,12 +19,13 @@ const CampaignDetail = lazy(() => import('./pages/app/CampaignDetail').then((m) 
 const Team = page(() => import('./pages/app/Team'), 'Team')
 const Report = page(() => import('./pages/app/Report'), 'Report')
 const Audit = page(() => import('./pages/app/Audit'), 'Audit')
+const Learner = lazy(() => import('./pages/Learner').then((m) => ({ default: m.Learner })))
 
 /*
   The route table. `layout` picks the frame: the marketing site (nav and
   footer) or the manager app shell. Paths may contain :params, read below.
 */
-type Route = { path: string; title: string; layout: 'site' | 'app'; render: (params: Record<string, string>) => ReactNode }
+type Route = { path: string; title: string; layout: 'site' | 'app' | 'learner'; render: (params: Record<string, string>) => ReactNode }
 
 const routes: Route[] = [
   { path: '/', title: '', layout: 'site', render: () => <Home /> },
@@ -35,6 +36,7 @@ const routes: Route[] = [
   { path: '/app/team', title: 'Team', layout: 'app', render: () => <Team /> },
   { path: '/app/report', title: 'Recall report', layout: 'app', render: () => <Report /> },
   { path: '/app/audit', title: 'Audit trail', layout: 'app', render: () => <Audit /> },
+  { path: '/l/:id/:mid', title: 'Your lesson', layout: 'learner', render: (p) => <Learner campaignId={p.id} moduleId={p.mid} /> },
 ]
 
 const Blank = () => <div className="min-h-screen" aria-busy="true" />
@@ -79,6 +81,8 @@ export function App() {
         </AppShell>
       </Suspense>
     )
+  } else if (matched?.route.layout === 'learner') {
+    body = <Suspense fallback={<Blank />}>{matched.route.render(matched.params ?? {})}</Suspense>
   } else {
     body = (
       <>
@@ -91,5 +95,15 @@ export function App() {
     )
   }
 
-  return <ToastProvider>{body}</ToastProvider>
+  return (
+    <ToastProvider>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2.5 focus:text-[13px] focus:font-medium focus:text-paper"
+      >
+        Skip to content
+      </a>
+      {body}
+    </ToastProvider>
+  )
 }

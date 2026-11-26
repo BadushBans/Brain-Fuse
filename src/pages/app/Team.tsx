@@ -25,7 +25,7 @@ export function Team() {
         </Badge>
       </PageHeader>
 
-      <div className="grid gap-5 p-5 sm:p-8 lg:p-10">
+      <div className="grid min-w-0 gap-5 p-5 sm:p-8 lg:p-10">
         <div className="grid gap-4 sm:grid-cols-3">
           <Stat label="Average recall" value={pct(m.latest)} sub={`baseline ${pct(m.baseline)}`} tone="leaf" />
           <Stat label="Replies this cycle" value={m.replies} sub="answers to recall questions" />
