@@ -179,3 +179,41 @@ optimises for time-in-app rather than recall at day 30.
 - Report provenance: observed vs modelled vs seeded, stated on the page.
 - Mobile tables scroll instead of breaking the layout; hero stat card no longer covers copy.
 - Print styles for the report and audit trail; skip link; learner deep links from the console.
+
+---
+
+## 6. Session 3 — method, map and channels (Killian's decisions)
+
+The audit's open items and what this session did about them.
+
+| # | Finding | Decision | Evidence |
+|---|---|---|---|
+| 9 | 436 audit rows render at once | Deferred again — correctness before comfort; the table scrolls and prints | Backlog |
+| 10 | Disabled buttons below 3:1 | **Fixed**: disabled state uses a muted surface at 5.6:1 instead of transparency | `src/styles.css` |
+| 11 | Delivery modelled, not delivered | **Narrowed and labelled**: seven adapters declared, status derived from credentials, every surface says `modelled` | `/app/atlas`, `/api/channels` |
+| — | Generation was a fixed ten-title loop, answers almost always option B | **Fixed in the method**: Recipe v3.1.0 orders angles by subject seed and rotates the correct option | `docs/RECIPE.md` |
+| — | No way to see the system whole without reading every file | **Fixed**: Observer + `/app/atlas` — loop, surfaces, recipe, adapters, findings | `src/lib/observer.ts` |
+
+### What Killian changed in the plan
+
+1. **Channels are a registry, not a pair.** WhatsApp and Teams were the wrong abstraction: the
+   product ships one neutral lesson and lets an adapter translate it. Seven adapters now exist as
+   declarations (WhatsApp, Teams, Google Chat, Slack, SMS, Email, custom webhook), each with the
+   vendor, env vars and ingress route a real integration needs. **Nothing is hardcoded**, and the
+   provider is never named in the generator, the gate or the report.
+2. **The method is now the asset.** The Recipe is versioned, seeded and documented; campaigns
+   carry `{version, seed, fingerprint}` so a quality change is traceable. The generation
+   instructions live server-side and `/api/recipe` exposes only version, layer names and
+   invariants. This is the part a competitor cannot copy from output.
+3. **One observer, one map.** Rather than another audit document, the Observer computes findings
+   from the workspace and the marketing copy, and the Atlas renders them with the loop, surfaces,
+   recipe and adapters. Loops and hallucinated claims are now visible in the product, in seconds.
+4. **Design is mapped.** `docs/DESIGN-SYSTEM.md` now states the question each surface answers, the
+   tactics used, and the rules for the next change, so no restyle happens by drift.
+
+### Revised Phase 1 acceptance (supersedes §4)
+
+A real channel receives day 1 through an adapter whose credentials are set, the learner answers
+from the message, and the report and audit reflect it within the same minute — with every
+unwired channel still labelled `modelled` and the Atlas showing zero blockers.
+The cheapest honest first send is email (no business verification), then one WhatsApp template.

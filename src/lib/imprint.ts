@@ -1,3 +1,5 @@
+import { CHANNEL_LABEL, type ChannelId } from './channels'
+import { angleOrder, placeAnswer, recipeMeta, seedOf, type RecipeMeta } from './recipe'
 import { useStored } from './storage'
 
 /*
@@ -17,7 +19,8 @@ import { useStored } from './storage'
                     entry that can be exported as evidence.
 */
 
-export type Channel = 'whatsapp' | 'teams'
+export type Channel = ChannelId
+export { CHANNEL_LABEL }
 export type Tone = 'direct' | 'warm' | 'playful'
 export type ModuleStatus = 'draft' | 'approved' | 'sent'
 
@@ -58,6 +61,8 @@ export type Campaign = {
   days: number
   channel: Channel
   tone: Tone
+  /** Which version of the recipe drafted this sequence, and its deterministic seed. */
+  recipe: RecipeMeta
   createdAt: string
   owner: string
   baseline: number
@@ -442,13 +447,18 @@ const ANGLE_BODY: { hook: string; idea: string; story: string; comparison: strin
 export function generateModules(input: NewCampaign): Module[] {
   const { subject, audience, days, tone } = input
   const angleCount = ANGLE_TITLES.length
+  // The recipe orders the angles by subject seed, so two campaigns on different
+  // subjects never read as the same template, and one campaign never repeats a
+  // title in its opening cycle.
+  const order = angleOrder(subject, days, angleCount)
+  const seed = seedOf(subject)
   return Array.from({ length: days }, (_, i) => {
-    const angle = i % angleCount
+    const angle = order[i]
     const round = Math.floor(i / angleCount)
     const body = ANGLE_BODY[angle]
-    const title = round === 0 ? ANGLE_TITLES[angle] : `${ANGLE_TITLES[angle]}, part ${round + 1}`
-    const nextAngle = (angle + 1) % angleCount
-    const nextTitle = i + 1 >= days ? 'Back at work: use it this week.' : round + 1 >= Math.floor((i + 1) / angleCount) && nextAngle === 0 ? 'Revisit the arc from the top.' : ANGLE_TITLES[nextAngle]
+    const title = round === 0 ? ANGLE_TITLES[angle] : `${ANGLE_TITLES[angle]} · pass ${round + 1}`
+    const nextTitle = i + 1 >= days ? 'back at work: use it this week' : ANGLE_TITLES[order[i + 1]].toLowerCase()
+    const placed = placeAnswer(body.recall.options, body.recall.answer, seed + i * 31)
     return {
       id: uid('mod'),
       day: i + 1,
@@ -457,23 +467,34 @@ export function generateModules(input: NewCampaign): Module[] {
       idea: body.idea.replaceAll('{subject}', subject),
       story: withTone(body.story.replaceAll('{subject}', subject).replaceAll('{audience}', audience), tone),
       comparison: body.comparison.replaceAll('{subject}', subject),
-      recall: { ...body.recall, question: body.recall.question.replaceAll('{subject}', subject) },
-      thread: `Tomorrow: ${nextTitle.toLowerCase()}.`,
+      recall: {
+        ...body.recall,
+        options: placed.options,
+        answer: placed.answer,
+        question: body.recall.question.replaceAll('{subject}', subject),
+      },
+      thread: `Tomorrow: ${nextTitle}.`,
       status: 'draft',
     }
   })
 }
 
 function curatedModules(tone: Tone, statuses: ModuleStatus[]): Module[] {
-  return CURATED.map((m, i) => ({
-    ...m,
-    id: uid('mod'),
-    day: i + 1,
-    status: statuses[i] ?? 'draft',
-    sentAt: statuses[i] === 'sent' ? ago(6 - i) : undefined,
-    adaptive: i === 5 ? { fromDay: 4, reason: '2 of 9 answered the day-4 recall question wrong' } : i === 7 ? { fromDay: 6, reason: '3 of 9 answered the day-6 recall question wrong' } : undefined,
-    story: withTone(m.story, tone),
-  }))
+  return CURATED.map((m, i) => {
+    // Curated copy goes through the same answer-position rotation as generated
+    // copy, so a seven-day sequence does not teach "it is always B".
+    const placed = placeAnswer(m.recall.options, m.recall.answer, seedOf(m.title))
+    return {
+      ...m,
+      id: uid('mod'),
+      day: i + 1,
+      recall: { ...m.recall, options: placed.options, answer: placed.answer },
+      status: statuses[i] ?? 'draft',
+      sentAt: statuses[i] === 'sent' ? ago(6 - i) : undefined,
+      adaptive: i === 5 ? { fromDay: 4, reason: '2 of 9 answered the day-4 recall question wrong' } : i === 7 ? { fromDay: 6, reason: '3 of 9 answered the day-6 recall question wrong' } : undefined,
+      story: withTone(m.story, tone),
+    }
+  })
 }
 
 const MEMBERS: Omit<Member, 'id'>[] = [
@@ -497,7 +518,7 @@ function seedLog(members: Member[], campaigns: Campaign[]): AuditEvent[] {
       for (const m of members) {
         const base = { member: m.name, day: mod.day, channel: campaign.channel }
         out.push({ id: uid('ev'), at: new Date(when).toISOString(), event: 'sent', detail: `${mod.title}`, ...base })
-        out.push({ id: uid('ev'), at: new Date(when + 4000).toISOString(), event: 'delivered', detail: campaign.channel === 'whatsapp' ? 'Delivered to WhatsApp' : 'Delivered to Teams chat', ...base })
+        out.push({ id: uid('ev'), at: new Date(when + 4000).toISOString(), event: 'delivered', detail: `Delivered to ${CHANNEL_LABEL[campaign.channel]}`, ...base })
         if (m.latest !== null) out.push({ id: uid('ev'), at: new Date(when + 96_000).toISOString(), event: 'read', detail: 'Opened the lesson', ...base })
         const idx = members.findIndex((x) => x.id === m.id)
         if (idx < 7) out.push({ id: uid('ev'), at: new Date(when + 132_000).toISOString(), event: 'replied', detail: 'Answered the recall question', ...base })
@@ -532,6 +553,7 @@ function buildSeed(): Workspace {
       days: live.length,
       channel: 'whatsapp',
       tone: 'warm',
+      recipe: recipeMeta('Coaching difficult conversations', live.length),
       createdAt: ago(12, 10),
       owner: 'Maya Andersen',
       baseline: 35,
@@ -549,6 +571,7 @@ function buildSeed(): Workspace {
       days: 21,
       channel: 'teams',
       tone: 'direct',
+      recipe: recipeMeta('Structured interviews for hiring managers', 21),
       createdAt: ago(2, 9),
       owner: 'Maya Andersen',
       baseline: 31,
@@ -566,6 +589,7 @@ function buildSeed(): Workspace {
       days: 7,
       channel: 'whatsapp',
       tone: 'direct',
+      recipe: recipeMeta('Safety moments: hand injuries', 7),
       createdAt: ago(40, 9),
       owner: 'Maya Andersen',
       baseline: 29,
@@ -632,6 +656,7 @@ export function createCampaign(w: Workspace, input: NewCampaign): Workspace {
     days: input.days,
     channel: input.channel,
     tone: input.tone,
+    recipe: recipeMeta(input.subject, input.days),
     createdAt: new Date().toISOString(),
     owner: w.owner,
     baseline: 0,
@@ -823,7 +848,7 @@ export function sendNext(w: Workspace, campaignId: string): Workspace {
   const at = new Date().toISOString()
   const events: AuditEvent[] = w.members.flatMap((m) => [
     { id: uid('ev'), at, event: 'sent' as const, member: m.name, day: mod.day, channel: campaign.channel, detail: mod.title },
-    { id: uid('ev'), at: new Date(Date.now() + 3000).toISOString(), event: 'delivered' as const, member: m.name, day: mod.day, channel: campaign.channel, detail: campaign.channel === 'whatsapp' ? 'Delivered to WhatsApp' : 'Delivered to Teams chat' },
+    { id: uid('ev'), at: new Date(Date.now() + 3000).toISOString(), event: 'delivered' as const, member: m.name, day: mod.day, channel: campaign.channel, detail: `Delivered to ${CHANNEL_LABEL[campaign.channel]}` },
   ])
   return {
     ...w,
@@ -954,6 +979,5 @@ export function reportRows(w: Workspace) {
 
 /* --------------------------------------------------------------- channels */
 
-export const CHANNEL_LABEL: Record<Channel, string> = { whatsapp: 'WhatsApp', teams: 'Microsoft Teams' }
 export const STATUS_LABEL: Record<ModuleStatus, string> = { draft: 'Draft', approved: 'Approved', sent: 'Sent' }
 export const TONE_LABEL: Record<Tone, string> = { direct: 'Direct', warm: 'Warm', playful: 'Playful' }

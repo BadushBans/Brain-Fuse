@@ -7,6 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build && node scripts/postbuild.mjs",
     "preview": "vite preview",
+    "context": "bash scripts/context.sh",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

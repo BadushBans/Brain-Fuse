@@ -27,7 +27,9 @@ export const HERO = {
   stats: [
     { value: '2 min', label: 'per lesson' },
     { value: '7–56', label: 'days, your choice' },
-    { value: '4.1×', label: 'recall vs. a one-off workshop' },
+    // Labelled as a benchmark because it is not produced by this workspace; the
+    // Observer flags any ratio claim that mixes the two.
+    { value: '4.1×', label: 'recall vs. a one-off workshop (benchmark)' },
   ],
 }
 

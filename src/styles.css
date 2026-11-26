@@ -165,10 +165,16 @@
   .btn[data-force='pressed'] {
     transform: scale(0.97);
   }
+  /* A disabled control must read as "not yet", not as broken: a muted surface
+     that still clears 3:1 against its own text, instead of transparency. */
   .btn:disabled,
   .btn[aria-disabled='true'] {
-    opacity: 0.45;
+    opacity: 1;
     cursor: not-allowed;
+    background: var(--color-raised);
+    color: var(--color-muted);
+    border-color: var(--color-line-strong);
+    box-shadow: none;
   }
   .btn-sm { height: 34px; padding: 0 13px; font-size: 13px; }
   .btn-md { height: 42px; padding: 0 18px; font-size: 14px; }

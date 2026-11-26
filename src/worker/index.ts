@@ -1,5 +1,7 @@
 import { Hono } from 'hono'
 
+import { CHANNELS } from '../lib/channels'
+import { RECIPE } from '../lib/recipe'
 import { validatePilot } from '../shared/validate'
 import type { PilotInput } from '../shared/validate'
 
@@ -27,6 +29,41 @@ async function body<T>(c: { req: { json: <J>() => Promise<J> } }): Promise<Parti
 }
 
 app.get('/api/health', (c) => c.json({ ok: true }))
+
+/*
+  The delivery catalogue. A client asks what exists; the server is the only
+  place that knows which adapters are configured. `connected` is derived from
+  the presence of credentials, so it can never claim a channel it cannot use.
+*/
+app.get('/api/channels', (c) =>
+  c.json({
+    channels: CHANNELS.map(({ id, label, kind, note, adapter, limits, supports }) => ({
+      id,
+      label,
+      kind,
+      note,
+      limits,
+      supports,
+      status: adapter.env.every((key) => Boolean((c.env as Record<string, unknown>)[key])) ? 'connected' : 'modelled',
+      ingress: adapter.ingress,
+    })),
+  }),
+)
+
+/*
+  The recipe's public face: its version, its layer names and nothing else. The
+  instruction text itself never leaves the server — same rule the pilot draft
+  sets for its Matrix prompt. A client can cite the method; it cannot exfiltrate it.
+*/
+app.get('/api/recipe', (c) =>
+  c.json({
+    id: RECIPE.id,
+    version: RECIPE.version,
+    released: RECIPE.released,
+    invariants: RECIPE.invariants,
+    layers: RECIPE.layers.map(({ n, id, name, job }) => ({ n, id, name, job })),
+  }),
+)
 
 app.post('/api/pilot', async (c) => {
   const b = await body<PilotInput>(c)

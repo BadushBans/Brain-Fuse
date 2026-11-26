@@ -1,7 +1,8 @@
 import { Check } from 'lucide-react'
 
-import { CHANNEL_LABEL } from '../lib/imprint'
-import type { Channel, Module } from '../lib/imprint'
+import { CHANNEL_LABEL, channelSpec } from '../lib/channels'
+import type { Channel } from '../lib/channels'
+import type { Module } from '../lib/imprint'
 import { cx } from '../lib/cx'
 
 /**
@@ -9,12 +10,12 @@ import { cx } from '../lib/cx'
  * curriculum review, so the demo and the marketing never drift apart.
  */
 export function LessonMessage({ module: m, channel, totalDays, className }: { module: Module; channel: Channel; totalDays: number; className?: string }) {
-  const whatsapp = channel === 'whatsapp'
+  const spec = channelSpec(channel)
   return (
     <div className={cx('overflow-hidden rounded-[20px] border border-line bg-panel shadow-card', className)}>
       <div className="flex items-center gap-3 border-b border-line bg-panel-2 px-4 py-3">
-        <span className={cx('grid size-8 place-items-center rounded-full text-[11px] font-semibold text-white', whatsapp ? 'bg-[#128c7e]' : 'bg-[#4b53bc]')}>
-          {whatsapp ? 'W' : 'T'}
+        <span className="grid size-8 place-items-center rounded-full text-[11px] font-semibold text-white" style={{ background: spec.theme.accent }}>
+          {spec.initials}
         </span>
         <div className="min-w-0">
           <p className="truncate text-[13px] font-medium">{CHANNEL_LABEL[channel]} · Imprint</p>
@@ -25,7 +26,7 @@ export function LessonMessage({ module: m, channel, totalDays, className }: { mo
         <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.12em] text-faint">2 min</span>
       </div>
 
-      <div className={cx('px-4 py-5', whatsapp ? 'bg-[#efeae2]' : 'bg-[#f1f0fb]')}>
+      <div className="px-4 py-5" style={{ background: spec.theme.surface }}>
         <div className="rounded-[14px] rounded-tl-[4px] bg-white p-4 shadow-sm">
           <p className="font-display text-[19px] leading-snug tracking-[-0.015em]">{m.title}</p>
           <p className="mt-3 text-[13.5px] leading-relaxed text-soft">{m.hook}</p>
@@ -35,7 +36,7 @@ export function LessonMessage({ module: m, channel, totalDays, className }: { mo
           <p className="mt-3 text-[12.5px] text-faint">{m.thread}</p>
           <div className="mt-4 flex items-center justify-between border-t border-line pt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
             <span>Read</span>
-            <span>08:00 ✓✓</span>
+            <span>08:00 {spec.supports.readReceipts ? '✓✓' : 'sent'}</span>
           </div>
         </div>
 

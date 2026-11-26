@@ -6,8 +6,10 @@ import { Button } from '../../components/Button'
 import { Input, Select, Textarea } from '../../components/Field'
 import { Modal } from '../../components/Modal'
 import { useToast } from '../../components/Toast'
-import { CHANNEL_LABEL, createCampaign, prettyDate, useWorkspace, pct } from '../../lib/imprint'
-import type { Channel, NewCampaign, Tone } from '../../lib/imprint'
+import { CHANNELS, CHANNEL_LABEL, CHANNEL_IDS } from '../../lib/channels'
+import type { Channel } from '../../lib/channels'
+import { createCampaign, prettyDate, useWorkspace, pct } from '../../lib/imprint'
+import type { NewCampaign, Tone } from '../../lib/imprint'
 import { Link, navigate, useLocation } from '../../lib/router'
 import { CampaignPill, Empty, PageHeader } from './ui'
 
@@ -157,9 +159,12 @@ function Composer({ open, onClose, create, onCreated }: { open: boolean; onClose
         </div>
         <Textarea label="What should change?" placeholder="Run honest performance conversations without damaging trust" value={form.goal} onChange={(e) => set('goal', e.target.value)} />
         <div className="grid gap-4 sm:grid-cols-2">
-          <Select label="Channel" value={form.channel} onChange={(e) => set('channel', e.target.value as Channel)}>
-            <option value="whatsapp">WhatsApp</option>
-            <option value="teams">Microsoft Teams</option>
+          <Select label="Channel" value={form.channel} onChange={(e) => set('channel', e.target.value as Channel)} hint={CHANNELS.find((c) => c.id === form.channel)?.note}>
+            {CHANNEL_IDS.map((id) => (
+              <option key={id} value={id}>
+                {CHANNEL_LABEL[id]}
+              </option>
+            ))}
           </Select>
           <Select label="Voice" value={form.tone} onChange={(e) => set('tone', e.target.value as Tone)} hint="You can change this later for unsent modules.">
             <option value="direct">Direct</option>

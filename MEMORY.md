@@ -1,132 +1,99 @@
-# Imprint — durable project memory
+# Imprint — durable memory
 
-This file is the single source of truth for resuming work after a session ends, a chat is
-archived, or the account's daily cap resets. **Read this file first, before anything else.**
+Read this file first. It is the shortest path back to a working session: current state,
+where the detail lives, and what to do next. Detail belongs in `docs/`, not here.
 
-Last updated: 2026-11-26 (session 2)
+Last updated: 2026-11-26 · session 3
 
 ---
 
-## 1. How to resume (method, repeat every session)
+## 1. Resume ritual (five steps, every session)
 
-1. Open the project workspace and run `cloud_sandbox_create` (waits for the filesystem).
-2. Read `MEMORY.md` (this file) end to end, then `README.md`.
-3. Restore tooling — **nothing below survives an archive**:
+1. `cloud_sandbox_create` — nothing exists until the filesystem is ready.
+2. Read this file, then `docs/AGENT-WORKFLOW.md` §2 (current sprint and owners).
+3. Restore tooling — **nothing installed survives an archive**:
    ```bash
-   # bun is not preinstalled and does not persist; the curl installer is the one that works
-   curl -fsSL https://bun.sh/install | bash
+   curl -fsSL https://bun.sh/install | bash      # bun is not preinstalled
    export PATH="$HOME/.bun/bin:$PATH"
    bun install --frozen-lockfile
    ```
-4. Start the dev server (see §5).
-5. Read §4 (backlog) and pick up the first unchecked item. Append a dated line to §7
-   (session log) **before you stop**, so the next session knows where you got to.
+4. Briefing: `bun run context` — prints state, unchecked backlog, last commits, server status.
+5. Run/verify: see §5. Before stopping, append **one line** to §7 and commit (§8).
 
-Rules that keep memory safe:
-- **Never leave work only in the working tree.** At the end of every meaningful batch run:
-  `git add -A && git commit` on the freebuff branch. Git history is the backup that survives.
-- Update this file in the *same* commit as the code change it describes.
-- Keep demo state in `localStorage` key `cramly:workspace-v1`; the "Reset demo" action in the
-  app restores the seed. It is disposable by design.
+## 2. Memory rules (keep it cheap and exact)
 
----
+- **One line per session** in the log. Detail goes to the doc that owns it.
+- Update this file in the **same commit** as the code it describes.
+- Commit at the end of every meaningful batch: `git add -A && git commit`. Git is the backup.
+- Never claim a check passed unless it ran in this session and its exit status was 0.
+- Numbers on screen must be traceable to an event or labelled modelled. The Observer
+  (`/app/atlas`) enforces this; run it before declaring anything done.
 
-## 2. What the product is
+## 3. Product in one paragraph
 
-**Imprint** — microlearning your team actually remembers. A manager names a subject
-("Coaching difficult conversations"), Imprint drafts a short narrated micro-lesson per day
-(hook → one idea → story or comparison → recall question), the manager reviews and signs off,
-and the sequence delivers on WhatsApp or Teams for 7 days to 2 months. Recall answers feed a
-retention report with a baseline / day-7 / day-30 curve and an ROI figure.
+**Imprint** — microlearning a team actually remembers. A manager names a subject; the Imprint
+Recipe drafts a daily two-minute lesson (hook → one idea → story → comparison → recall
+question → tomorrow's thread); the manager edits and signs off; the sequence delivers on
+whatever channel the team already uses for 7–56 days; recall answers feed a baseline / day-7 /
+day-30 report with ROI. Learners have no account. Positioning: a **retention instrument**, not
+an LMS.
 
-Buyer: a manager, team lead, teacher or ops lead with a team of 5–500. The person who feels the
-pain is the one who has to explain the same thing for the fourth time.
+## 4. State (2026-11-26)
 
-Positioning: not a course library, not an LMS. A **retention instrument** — it measures whether
-the team still knows the thing 30 days later, and intervenes when they don't.
+| Area | State |
+|---|---|
+| Marketing | `/`, `/pricing` — honest copy, real lesson sample, pilot form |
+| Manager console | `/app`, `/campaigns`, `/campaigns/:id`, `/team`, `/report`, `/audit` |
+| Learner surface | `/l/:campaignId/:moduleId` — narration, one recall question, second pass |
+| Method | `src/lib/recipe.ts` — Recipe v3.1.0, 7 layers, coprime seeded angle order, rotated answers |
+| Channels | `src/lib/channels.ts` — 7 adapters declared, **0 connected** (labelled) |
+| Observer | `src/lib/observer.ts` + `/app/atlas` — loops, stalls, unsupported claims |
+| Persistence | `localStorage` `cramly:workspace-v1`; no auth, no DB, no model key |
+| Checks | `bun run typecheck`, `bun run build` — both green at session 3 |
 
-## 3. Architecture (current)
-
-- React 19 + Vite 8 + TypeScript, Tailwind v4 via `src/styles.css` (`@theme` tokens), Hono worker
-  behind Cloudflare's Vite plugin. No database, no auth, no model key — the demo is deterministic.
-- `src/lib/imprint.ts` is the whole domain: types, seeded workspace, lesson generator, adaptive
-  reteach, review/approval, audit log, metrics, ROI, CSV. **This is the file to port to D1.**
-- `src/pages/Home.tsx` marketing, `src/pages/app/*` the manager console.
-- `src/content.ts` all marketing copy; `src/worker/index.ts` `GET /api/health`, `POST /api/pilot`.
-
-### Routes
-`/` · `/pricing` · `/app` · `/app/campaigns` · `/app/campaigns/:id` · `/app/team` · `/app/report` · `/app/audit`
-
----
-
-## 4. Backlog (product owner's plan)
-
-See `docs/PRODUCT-PLAN.md` for the full brief and acceptance criteria. Order is deliberate.
-
-- [x] P0 · Foundation: brand tokens, B2B landing page, manager console, retention report, ROI,
-      adaptive second-pass, append-only audit log, per-module approval + sign-off gate.
-- [x] P1 · Trust surface: mobile tables, hero overlap, print styles, skip link, stable campaign ids.
-- [x] P2 · Measure honestly: observed / modelled / seeded provenance stated on the report.
-- [x] P3 · Learner loop: `/l/:campaignId/:moduleId` — narration, recall answer, second pass,
-      answer written to the workspace (replies, recall, audit).
-- [ ] P4 · Channel truth: WhatsApp/Teams adapters. No real send yet (see §6) — this is Phase 1 in
-      `docs/PRODUCT-PLAN.md`, along with learner tokens and a reply webhook.
-- [ ] P5 · Persistence path: D1 schema + `@freebuff/auth` (Phase 2), roles owner/reviewer/auditor,
-      server-side enforcement of approval and sign-off.
-- [ ] P6 · Backlog polish: audit pagination (436 events render at once), disabled-button contrast.
-
----
+**Docs index:** `docs/AGENT-WORKFLOW.md` (owners, sprints, handoffs) · `docs/RECIPE.md` (the
+method and its moat) · `docs/DESIGN-SYSTEM.md` (tokens, psychology per surface) ·
+`docs/CHANNELS.md` (adapter contract) · `docs/PRODUCT-PLAN.md` (personas, audit, phases).
 
 ## 5. Run it
 
 ```bash
 export PATH="$HOME/.bun/bin:$PATH"
-./scripts/dev-preview.sh 3000      # writes /tmp/imprint-dev.pid, log /tmp/imprint-dev.log
+./scripts/dev-preview.sh 3000     # writes /tmp/imprint-dev.pid, log /tmp/imprint-dev.log
 ```
-The script allows both preview hostnames (`*.agent37.app` and `*.freebuff.site`); the preview
-proxy presents the `freebuff.site` Host header, so allow it explicitly. **Never** stop the
-server with `pkill -f vite` — the pattern matches your own shell and kills the session. Use the
-recorded PID.
-Checks: `bun run typecheck`, `bun run build`. Preview: `cloud_show_dev_server 3000`.
-The Vite config default port is 5333; the preview overrides to 3000.
+The script allows both preview hosts (`*.agent37.app`, `*.freebuff.site`); the proxy sends the
+`freebuff.site` Host header and Vite answers 403 without it. **Never** `pkill -f vite` — the
+pattern matches your own shell; kill the recorded PID only.
 
-## 6. Known limits (say these out loud, never paper over them)
+API: `GET /api/health`, `/api/channels`, `/api/recipe` (version + layer names; the prompt text
+never leaves the server), `POST /api/pilot`.
 
-- No real WhatsApp/Teams send. Meta Cloud API needs an approved business + templates; Teams needs
-  an Azure bot registration. The app models channel state; it does not deliver.
-- No model provider key, so lesson copy is generated deterministically from templates. The
-  "AI" is a content model, not a call.
-- State is per-browser `localStorage`. Nothing syncs between machines and nothing is shared
-  between teammates. `P5` in §4 is the fix.
-- Retention numbers for the seeded workspace are historical demo data; anything the reviewer
-  hasn't observed is labelled as modelled (see `P2`).
+## 6. Limits (say them out loud)
 
-## 7. Session log (append, newest last)
+- No channel is wired: no Meta business, no Azure bot, no provider keys. Delivery is modelled
+  and labelled so on the Atlas, in the composer and in the audit detail.
+- No model provider key: lessons come from the recipe composer, not a live LLM call.
+- Per-browser `localStorage`; no tenancy, no shared state, no server-side enforcement yet.
+- Seeded retention figures are demo history; observed vs modelled vs seeded is stated on the report.
 
-- **2026-11-26 · S1** — Rebuilt the starter as Imprint: brand tokens, all marketing copy, B2B
-  landing, manager console (dashboard, campaigns, campaign detail, team, report, audit), worker
-  routes, deleted the old student surface. Typecheck + build green.
-- **2026-11-26 · S2** — Added `MEMORY.md` and `docs/PRODUCT-PLAN.md`, committed the S1 tree.
-  Ran the three-persona browser audit (3 passes, 1440 + 390 px, every route). Fixed: mobile
-  overflow on Team/Report/Audit (missing `min-w-0`), hero stat card covering the lesson,
-  **unstable seeded campaign ids** (deep links 404'd), and the sign-off gate that the UI only
-  pretended to enforce. Added the learner surface `/l/:campaignId/:moduleId` (narration, recall
-  capture, second pass, writes recall + audit), report provenance, print styles, skip link.
-  Verified in a real browser: gate holds through 14 approvals until sign-off, send moves the
-  campaign to `live`, a wrong answer inserts a second pass and grows the audit log.
-  `typecheck` and `build` both exit 0. Killian Vos is now product owner; agent roster and the
-  four-phase launch plan are in `docs/PRODUCT-PLAN.md`.
+## 7. Session log (one line each, newest last)
 
-## 8. Personas (fixed cast — use the same names next time)
+- **S1** — Rebuilt the starter as Imprint: tokens, copy, marketing, manager console, worker routes.
+- **S2** — Memory + plan; three-persona audit; fixed mobile overflow, hero overlap, unstable ids and the fake sign-off gate; added learner surface, provenance, print CSS, skip link.
+- **S3** — Recipe v3.1.0 (7 layers, seeded angles, rotated answers), 7-adapter channel registry with `/api/channels` + `/api/recipe`, Observer agent and `/app/atlas`, memory rewritten for low-cost upkeep, docs for workflow/recipe/design/channels. The Observer found and we fixed three of S3's own defects: a non-coprime stride repeating titles, a fixed answer position in the seeded campaign, and the owner counted as an audit orphan.
 
-- **Aurelian Kade** — founder/CEO. Wedge → loop → compounding asset. Verdict: fundable, not yet
-  defensible. Wants the loop closed and every number auditable.
-- **Tobias Rehn** — ops manager, 60 staff, three years of abandoned learning tools. Judges in the
-  first 90 seconds and asks "does it survive week two?". Wants to open the real message on his
-  phone and watch the report move.
-- **Killian Vos** — 21 years senior designer/engineer at Apple, now PM on Vision Pro. Product
-  owner with all approvals. "The learner page is the product; the console is the packaging."
-  All three are rated 9/10 on observation, vision and deduction.
+## 8. Next actions (ordered)
 
-Next session: start from §4 P4 (channel truth) unless the user asks for something else, and
-re-read `docs/PRODUCT-PLAN.md` §4 for the acceptance criteria.
+1. **Wire one channel for real** — email (Resend) is the cheapest honest first send; then
+   WhatsApp templates. Contract and keys: `docs/CHANNELS.md`.
+2. **Server truth** — D1 schema + `@freebuff/auth`; move the gate and audit server-side.
+3. **Recipe eval set** — 10 subjects, blind review, so v3.2 is a measured change, not a taste one.
+4. Backlog: audit pagination (436 rows), disabled-button contrast (fixed in S3), SMS/email
+   message-length previews.
+
+## 9. Persona cast (fixed names)
+
+- **Aurelian Kade** — founder. Wedge → loop → compounding asset; audits every number.
+- **Tobias Rehn** — ops manager, 60 staff; judges in 90 seconds, asks "does it survive week two?".
+- **Killian Vos** — product owner, 21 years Apple, PM Vision Pro. "The learner page is the
+  product; the console is the packaging." Owns scope, sequence and the definition of done.

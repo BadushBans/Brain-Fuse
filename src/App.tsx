@@ -19,6 +19,7 @@ const CampaignDetail = lazy(() => import('./pages/app/CampaignDetail').then((m) 
 const Team = page(() => import('./pages/app/Team'), 'Team')
 const Report = page(() => import('./pages/app/Report'), 'Report')
 const Audit = page(() => import('./pages/app/Audit'), 'Audit')
+const Atlas = page(() => import('./pages/app/Atlas'), 'Atlas')
 const Learner = lazy(() => import('./pages/Learner').then((m) => ({ default: m.Learner })))
 
 /*
@@ -36,6 +37,7 @@ const routes: Route[] = [
   { path: '/app/team', title: 'Team', layout: 'app', render: () => <Team /> },
   { path: '/app/report', title: 'Recall report', layout: 'app', render: () => <Report /> },
   { path: '/app/audit', title: 'Audit trail', layout: 'app', render: () => <Audit /> },
+  { path: '/app/atlas', title: 'Atlas', layout: 'app', render: () => <Atlas /> },
   { path: '/l/:id/:mid', title: 'Your lesson', layout: 'learner', render: (p) => <Learner campaignId={p.id} moduleId={p.mid} /> },
 ]
 

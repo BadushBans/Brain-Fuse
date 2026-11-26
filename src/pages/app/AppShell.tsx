@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { LayoutDashboard, LineChart, Megaphone, Plus, RotateCcw, ScrollText, Users } from 'lucide-react'
+import { LayoutDashboard, LineChart, Map, Megaphone, Plus, RotateCcw, ScrollText, Users } from 'lucide-react'
 
 import { Button, ButtonLink } from '../../components/Button'
 import { Logo } from '../../components/Logo'
@@ -17,6 +17,7 @@ export const APP_NAV = [
   { href: '/app/team', label: 'Team', icon: Users },
   { href: '/app/report', label: 'Recall', icon: LineChart },
   { href: '/app/audit', label: 'Audit', icon: ScrollText },
+  { href: '/app/atlas', label: 'Atlas', icon: Map },
 ]
 
 /** Frame for the manager workspace: sidebar on desktop, bottom bar on phones. */
@@ -101,11 +102,11 @@ export function AppShell({ children }: { children: ReactNode }) {
         {children}
       </main>
 
-      <nav aria-label="Workspace" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-panel/95 px-1 pb-[max(6px,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-xl lg:hidden">
+      <nav aria-label="Workspace" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-line bg-panel/95 px-0.5 pb-[max(6px,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-xl lg:hidden">
         {APP_NAV.map((n) => {
           const on = n.href === '/app' ? path === '/app' : path.startsWith(n.href)
           return (
-            <Link key={n.href} href={n.href} aria-current={on ? 'page' : undefined} className={cx('flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-lg text-[10.5px]', on ? 'text-leaf-text' : 'text-faint')}>
+            <Link key={n.href} href={n.href} aria-current={on ? 'page' : undefined} className={cx('flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-lg text-[9.5px]', on ? 'text-leaf-text' : 'text-faint')}>
               <n.icon aria-hidden className="size-[18px]" />
               {n.label}
             </Link>

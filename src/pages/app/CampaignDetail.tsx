@@ -22,6 +22,8 @@ import {
   useWorkspace,
 } from '../../lib/imprint'
 import type { Module, Tone } from '../../lib/imprint'
+import type { Channel } from '../../lib/channels'
+import { RECIPE } from '../../lib/recipe'
 import { Link } from '../../lib/router'
 import { CampaignPill, Empty, ModulePill, PageHeader, Panel } from './ui'
 
@@ -61,7 +63,10 @@ export function CampaignDetail({ id }: { id: string }) {
         }
         lede={
           <>
-            {campaign.audience} · {CHANNEL_LABEL[campaign.channel]} · {campaign.days} days · {TONE_LABEL[campaign.tone]} voice
+            {campaign.audience} · {CHANNEL_LABEL[campaign.channel]} · {campaign.days} days · {TONE_LABEL[campaign.tone]} voice ·{' '}
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-faint">
+              recipe {campaign.recipe?.version ?? RECIPE.version} · {campaign.recipe?.fingerprint ?? '—'}
+            </span>
           </>
         }
       >
@@ -255,7 +260,7 @@ function ModuleWorkspace({
 }: {
   campaignId: string
   module: Module
-  channel: 'whatsapp' | 'teams'
+  channel: Channel
   totalDays: number
   onSave: (patch: Partial<Module>) => void
   onToggle: () => void
