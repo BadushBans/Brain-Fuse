@@ -1,9 +1,13 @@
-# Cramly: AI study assistant
+# Imprint: micro-lessons your team remembers
 
-A dark, neon-green landing page for an AI study assistant, plus a working demo
-app: a library of uploaded files, a tutor chat that cites page numbers,
-spaced-repetition flashcards and practice quizzes. No model is called; answers
-come from hand-written study packs, so it runs offline and costs nothing.
+A B2B microlearning product for managers. A manager names a subject and a team;
+Imprint drafts a daily sequence of two-minute lessons, the manager reviews and
+approves every one, and they arrive on WhatsApp or Microsoft Teams for 7 days to
+2 months. The product's claim is measured recall, not open rates.
+
+This repository is the working demo: a marketing site plus the manager
+workspace, with seeded data and a deterministic lesson generator. No model is
+called, no database is needed and nothing leaves the browser.
 
 ```sh
 bun install
@@ -16,44 +20,56 @@ bun run build
 
 | Route | What it is |
 | --- | --- |
-| `/` | Landing: hero with the fanned file stack and upload, features, how it works, stats, testimonials, pricing, FAQ, call to action, newsletter |
-| `/pricing` | Plans with a monthly/yearly switch, comparison table, FAQ |
-| `/about` | Story, numbers, values, contact form |
-| `/login`, `/signup` | Sign-in and account creation (demo: validated by the Worker, kept in localStorage) |
-| `/app` | Library: streak, cards due, quiz average, search and subject filter, delete with confirm |
-| `/app/chat` | Ask Cramly: scripted tutor with citations, suggestions, streamed replies, retry on error |
-| `/app/flashcards` | Flip cards (Space), grade Again/Hard/Good/Easy (1 to 4), due-only or whole deck |
-| `/app/quiz` | One question at a time, explanations, score ring, review, history |
-| `/styleguide` | Every token and component in every state, rendered by the real code |
-| anything else | 404 |
+| `/` | Landing: hero with a real lesson, the cost of forgetting, how it works, the Imprint arc, the recall report, manager review, adaptive reteach, pricing, FAQ, pilot request |
+| `/pricing` | Per-seat plans, feature comparison, how a 14-day pilot runs |
+| `/app` | Manager overview: recall, live campaigns, review queue, people to check in on, evidence feed |
+| `/app/campaigns` | All campaigns plus the composer that drafts a sequence |
+| `/app/campaigns/:id` | Curriculum review: the sequence, a learner-phone preview, per-module editing, approval, sign-off, tone, send, recall simulation |
+| `/app/team` | Roster with baseline/latest recall, channel, add and remove |
+| `/app/report` | Recall by campaign, per-person table, ROI calculator, CSV and print |
+| `/app/audit` | Append-only event log with filters and evidence export |
+
+## The four things this demo actually proves
+
+1. **Measurement.** A baseline check, a day-7 checkpoint and a day-30 retention
+   check, per person, rolled up into the report and the ROI model.
+2. **Adaptivity.** A wrong recall answer inserts a reteach module after that day,
+   renumbers the sequence and records why it exists.
+3. **Review.** Every module is a draft. Nothing can be sent until a named
+   reviewer approves it, and the approval is timestamped. Changing the voice
+   regenerates drafts only — sent modules are untouched.
+4. **Evidence.** Sends, deliveries, reads, replies, approvals and adaptations are
+   an append-only log you can export as CSV.
 
 ## Where things live
 
-- Copy, plans, FAQ and image paths: `src/content.ts`. Every photo and render goes through `IMAGES`, so swap in your own files in `public/images/` from one place.
-- Study packs (summaries, flashcards, quiz questions, tutor answers): `src/shared/packs.ts`. `packForFile` picks a pack for an upload; `answer` is the scripted tutor.
-- Form rules shared by the page and the Worker: `src/shared/validate.ts`.
-- Tokens (colours, radii, shadows, motion): `src/styles.css`. Components: `src/components/`. Sections of the landing page: `src/sections/`. Pages: `src/pages/` (app screens in `src/pages/app/`).
-- App state (library, card progress, quiz history, chats, user, streak days): `src/lib/library.ts`, saved in localStorage under `cramly:`. The account menu in the app has "Reset demo data".
+- Product copy and plans: `src/content.ts`.
+- Workspace model, seed data, lesson generator, metrics, ROI, adaptivity and CSV:
+  `src/lib/imprint.ts`. This is the file to port to D1.
+- Design tokens and components: `src/styles.css`, `src/components/`.
+- Marketing sections: `src/pages/Home.tsx`, `src/pages/Pricing.tsx`.
+- Manager app: `src/pages/app/`.
+- Form rules shared with the Worker: `src/shared/validate.ts`.
+
+State is stored in localStorage under `cramly:workspace-v1` (the namespace is a
+leftover from the starter). The account menu in the app has **Reset demo data**.
 
 ## Worker routes
-
-All in `src/worker/index.ts`. Each validates its input and answers JSON; nothing is stored server-side.
 
 | Route | Body | Answers |
 | --- | --- | --- |
 | `GET /api/health` | | `{ ok: true }` |
-| `POST /api/upload` | `{ name, size }` | 200 with a document and its pack id, 422 for a wrong type or size |
-| `POST /api/chat` | `{ packId, message }` | 200 with `{ reply: { text, cite, suggestions } }`, 404 unknown pack, 422 empty question |
-| `POST /api/signup` | `{ name, email, password, level, terms }` | 200 with the user, 422 with field errors |
-| `POST /api/login` | `{ email, password }` | 200 with the user, 422 with field errors |
-| `POST /api/subscribe` | `{ email }` | 200 or 422 |
-| `POST /api/contact` | `{ name, email, message }` | 200 or 422 |
+| `POST /api/pilot` | `{ name, email, company, subject, seats, channel, notes }` | 200 with a pilot summary, 422 with field errors |
 | anything else under `/api/` | | 404 JSON |
 
 ## Making it real
 
-- Read the uploaded file and build a pack with a model in `/api/upload` (store files in R2, packs in D1).
-- Replace `answer` in `/api/chat` with a model call grounded in the stored pack.
-- Swap `/api/login` and `/api/signup` for Sign in with Freebuff and move the library from localStorage to D1.
-
-Images were generated for this template; replace them with your own product art.
+- Move `Workspace` to D1 (`teams`, `members`, `campaigns`, `modules`,
+  `deliveries`, `approvals`, `responses`) and sign managers in with
+  `@freebuff/auth`.
+- Replace `generateModules` with a model call grounded in the customer's own
+  material, keeping the same module shape so review and measurement do not change.
+- Replace `sendNext` with a daily scheduled Worker and the WhatsApp Cloud API or
+  Microsoft Graph; write the returned message id into the audit log.
+- Add a learner reader at `/l/:token` that authenticates by invite token, and
+  record the recall answer server-side before adapting the sequence.

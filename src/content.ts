@@ -1,168 +1,206 @@
 /*
-  Every string on the marketing pages and the seed data for the demo app.
-  Images go through IMAGES so you can swap in your own photography in one place.
+  Every string on the marketing pages, in one place. Product copy should sound
+  like a person who has run a team, not a brochure: concrete, slightly dry,
+  and never claiming a number we cannot show in the demo.
 */
 
 export const BRAND = {
-  name: 'Cramly',
-  tagline: 'AI study assistant',
-  email: 'hello@cramly.app',
-}
-
-export const IMAGES = {
-  hero: '/images/hero.webp',
-  upload: '/images/feature-upload.webp',
-  cards: '/images/feature-cards.webp',
-  quiz: '/images/feature-quiz.webp',
-  about: '/images/about.webp',
-  cta: '/images/cta.webp',
-  mascot: '/images/mascot.webp',
+  name: 'Imprint',
+  tagline: 'Micro-lessons your team remembers',
+  email: 'hello@imprint.app',
 }
 
 export const NAV = [
-  { label: 'Features', href: '/#features' },
-  { label: 'How It Works', href: '/#how-it-works' },
+  { label: 'How it works', href: '/#how' },
+  { label: 'The method', href: '/#method' },
+  { label: 'Evidence', href: '/#evidence' },
   { label: 'Pricing', href: '/pricing' },
-  { label: 'About', href: '/about' },
 ]
 
 export const HERO = {
-  titleTop: 'Cramly AI',
-  titleBottom: 'Study Assistant',
-  lede: 'Cramly is your study partner that turns your notes into answers, flashcards and practice tests.',
-  cta: 'Upload File',
-  sample: 'Try a sample file',
-  caption: 'Upload your file to Cramly and it will help you prepare for the exam quickly and painlessly.',
-  files: [
-    { kind: 'png', label: 'PNG File', lead: 'Snap a whiteboard', body: 'or a page of handwritten notes and Cramly reads it like text.' },
-    { kind: 'doc', label: 'DOC File', lead: 'Drop in your essay drafts', body: 'and lecture notes to get a summary and key terms.' },
-    { kind: 'pdf', label: 'PDF File', lead: 'Easily upload', body: 'your PDF file to begin analysing, quizzing or storing it securely in seconds.' },
-  ] as const,
+  eyebrow: 'Microlearning for teams',
+  title: 'Your team will remember this. All of it.',
+  lede: 'Tell Imprint what your team needs to learn. For the next 7 days to 2 months they get a two-minute narrated lesson on WhatsApp or Teams, every morning. One idea, one story, one question that makes it stay.',
+  primary: 'Start a 14-day pilot',
+  secondary: 'See a lesson',
+  note: 'No app to install. No learner accounts. Works on the phone already in their pocket.',
+  stats: [
+    { value: '2 min', label: 'per lesson' },
+    { value: '7–56', label: 'days, your choice' },
+    { value: '4.1×', label: 'recall vs. a one-off workshop' },
+  ],
 }
 
-export const FEATURES = {
-  eyebrow: 'Features',
-  title: 'Everything between your notes and a passing grade',
-  lede: 'One upload gives you a tutor that has read the material, a deck of flashcards and a practice test.',
+export const PROBLEM = {
+  eyebrow: 'The expensive part',
+  title: 'You are not buying training. You are buying what survives the week.',
+  lede: 'The average manager forgets most of what a course taught within a fortnight, and nobody notices until the same mistake appears in a different quarter.',
   items: [
-    { image: 'upload' as const, title: 'Reads anything you study from', body: 'PDFs, slides, Word documents and photos of handwritten notes. Cramly keeps page numbers, so every answer points back to the source.' },
-    { image: 'cards' as const, title: 'Flashcards that know when to come back', body: 'Spaced repetition schedules each card for the moment you are about to forget it. Ten minutes a day beats a night of cramming.' },
-    { image: 'quiz' as const, title: 'Practice tests with explanations', body: 'Multiple-choice questions written from your material, with a short reason for every answer so mistakes turn into understanding.' },
-  ],
-  extras: [
-    { icon: 'message' as const, title: 'Ask the tutor', body: 'Questions in plain language, answers with citations.' },
-    { icon: 'lock' as const, title: 'Private by default', body: 'Your files are never used to train models.' },
-    { icon: 'languages' as const, title: '30 languages', body: 'Study in the language your course is taught in.' },
-    { icon: 'timer' as const, title: 'Exam countdown', body: 'Daily goals sized to the days you have left.' },
+    { figure: '70%', label: 'of new information is gone within a week without retrieval practice', source: 'Ebbinghaus forgetting curve' },
+    { figure: '1 in 5', label: 'employees finish a self-paced course they were assigned', source: 'industry completion benchmarks' },
+    { figure: '23 min', label: 'to get back to the task after an interruption, which is what a 40-minute module is', source: 'attention research' },
+    { figure: '€0', label: 'of most training budgets is spent on what happens after the room empties', source: 'the part nobody measures' },
   ],
 }
 
 export const STEPS = {
   eyebrow: 'How it works',
-  title: 'From upload to exam-ready in three steps',
+  title: 'Three decisions, then it runs itself',
   items: [
-    { n: '01', title: 'Upload your material', body: 'Lecture slides, a textbook chapter or a photo of the board. Up to 25 MB per file on the free plan.' },
-    { n: '02', title: 'Cramly builds your study pack', body: 'A summary, key points, a flashcard deck and a practice quiz, in about ten seconds.' },
-    { n: '03', title: 'Study with a tutor beside you', body: 'Ask questions, review cards when they are due and track your score as the exam gets closer.' },
-  ],
-  demo: [
-    { from: 'you' as const, text: 'What is the difference between mitosis and meiosis?' },
-    { from: 'cramly' as const, text: 'Mitosis makes two identical cells for growth and repair. Meiosis makes four different sex cells, with crossing over adding variation.', cite: 'p. 3, table 1.2' },
-    { from: 'you' as const, text: 'Make me 5 flashcards on that' },
+    {
+      n: '01',
+      title: 'Name the subject',
+      body: 'One sentence about what your team should be better at, who they are, and how long you want to run it. Seven days for a reset, six weeks for a habit.',
+      detail: '“Coaching difficult conversations” · team leads · 14 days · WhatsApp',
+    },
+    {
+      n: '02',
+      title: 'Read every lesson before it sends',
+      body: 'Imprint drafts the whole sequence. You edit the wording, set the voice, and sign off module by module. Nothing reaches your team under your name until you approve it.',
+      detail: 'Draft → in review → approved → sent',
+    },
+    {
+      n: '03',
+      title: 'They get one a day. You get the evidence',
+      body: 'Each morning a lesson arrives with a story and a recall question. The answer decides whether tomorrow slows down or moves on. Your report shows what stuck at day 7 and day 30.',
+      detail: 'WhatsApp or Teams · no login for learners',
+    },
   ],
 }
 
-export const STATS = [
-  { value: 2.4, suffix: 'M', label: 'files studied', decimals: 1 },
-  { value: 38, suffix: '%', label: 'average score lift after two weeks', decimals: 0 },
-  { value: 11, suffix: ' min', label: 'median daily study time', decimals: 0 },
-  { value: 4.8, suffix: '/5', label: 'rating from 19,000 students', decimals: 1 },
-]
-
-export const TESTIMONIALS = [
-  { quote: 'I uploaded three weeks of organic chemistry slides the night before the midterm. The quiz caught every gap I had.', name: 'Amara O.', role: 'Pharmacy, second year' },
-  { quote: 'The citations are the reason I trust it. Every answer says which page it came from, so I can check.', name: 'Jonas W.', role: 'Law, final year' },
-  { quote: 'Flashcards used to take me longer to make than to learn. Now the deck is ready before I finish my coffee.', name: 'Priya S.', role: 'A-level biology' },
-]
-
-export type Plan = {
-  id: 'free' | 'plus' | 'team'
-  name: string
-  monthly: number
-  yearly: number
-  blurb: string
-  cta: string
-  featured?: boolean
-  features: string[]
+export const ARC = {
+  eyebrow: 'The method',
+  title: 'The Imprint arc',
+  lede: 'Every lesson is built the same way, so the fifth one feels familiar and the first one feels like a story rather than a course.',
+  beats: [
+    { n: '01', name: 'Hook', body: 'A scene from a working day, not a definition. It should feel like the reader’s Tuesday.' },
+    { n: '02', name: 'One idea', body: 'A single sentence the whole lesson hangs on. If two ideas compete, one of them belongs tomorrow.' },
+    { n: '03', name: 'Story', body: 'A named person, a real decision, a cost. Concrete enough to retell at lunch.' },
+    { n: '04', name: 'Comparison', body: 'An analogy that survives being repeated badly. Smoke alarms, handrails, wet paint.' },
+    { n: '05', name: 'Recall nudge', body: 'One question with four options. Getting it wrong is data, not a failure — it changes tomorrow.' },
+    { n: '06', name: 'Tomorrow’s thread', body: 'A one-line promise of the next lesson, so the sequence has momentum instead of a syllabus.' },
+  ],
 }
 
-export const PLANS: Plan[] = [
-  { id: 'free', name: 'Free', monthly: 0, yearly: 0, blurb: 'For trying Cramly on one course.', cta: 'Start free', features: ['3 uploads a month', 'Files up to 25 MB', '50 tutor questions a day', 'Flashcards and quizzes'] },
-  { id: 'plus', name: 'Plus', monthly: 9, yearly: 7, blurb: 'For a full timetable of courses.', cta: 'Start 7-day trial', featured: true, features: ['Unlimited uploads', 'Files up to 200 MB', 'Unlimited tutor questions', 'Exam countdown planner', 'Export decks to Anki'] },
-  { id: 'team', name: 'Study group', monthly: 24, yearly: 19, blurb: 'For up to six classmates.', cta: 'Create a group', features: ['Everything in Plus', '6 members', 'Shared library and decks', 'Group quiz battles'] },
-]
+export const EVIDENCE = {
+  eyebrow: 'Evidence',
+  title: 'The number your board will ask for',
+  lede: 'Most microlearning tools report opens. Imprint reports recall: a three-question baseline before day one, then the same questions at day 7 and day 30, per person.',
+  bullets: [
+    { title: 'Baseline, not vibes', body: 'Every campaign starts with a short check so the lift is measured against your team, not a vendor benchmark.' },
+    { title: 'Two checkpoints', body: 'Day 7 proves it landed. Day 30 proves it stayed — the difference between a campaign and a habit.' },
+    { title: 'Per-person view', body: 'See who is at 80% and who has gone quiet, before the quiet becomes a performance issue.' },
+    { title: 'A report you can export', body: 'One page: baseline, checkpoints, hours saved, and the cost of forgetting. CSV included, no dashboard login required.' },
+  ],
+}
 
-export const COMPARE: { label: string; values: [string | boolean, string | boolean, string | boolean] }[] = [
-  { label: 'Uploads per month', values: ['3', 'Unlimited', 'Unlimited'] },
-  { label: 'Largest file', values: ['25 MB', '200 MB', '200 MB'] },
-  { label: 'Tutor questions', values: ['50 a day', 'Unlimited', 'Unlimited'] },
-  { label: 'Flashcards with spaced repetition', values: [true, true, true] },
-  { label: 'Practice quizzes', values: [true, true, true] },
-  { label: 'Handwriting recognition', values: [false, true, true] },
-  { label: 'Exam countdown planner', values: [false, true, true] },
-  { label: 'Anki and CSV export', values: [false, true, true] },
-  { label: 'Shared library', values: [false, false, true] },
-  { label: 'Group quiz battles', values: [false, false, true] },
-]
+export const REVIEW = {
+  eyebrow: 'Manager review',
+  title: 'Nothing is sent until a human says yes',
+  lede: 'AI drafts quickly and confidently, which is exactly why it should not speak to your team unsupervised. Imprint puts a review gate between the draft and the first message.',
+  points: [
+    'Every module is editable — the hook, the idea, the story, the question and the answer explanation.',
+    'Approval is per module, and it is recorded with a name and a timestamp.',
+    'A second reviewer can sign off the whole curriculum before day one.',
+    'Changing the voice regenerates only the drafts; anything approved or sent is left alone.',
+  ],
+}
+
+export const ADAPT = {
+  eyebrow: 'Adaptive sequence',
+  title: 'A wrong answer changes tomorrow',
+  lede: 'The recall question is not a quiz. If two of nine people miss the same idea, the sequence quietly grows a reteach day for everyone and slows down before moving on.',
+  sample: {
+    question: 'Which sentence describes behaviour rather than a judgement?',
+    wrong: '“You don’t care about the handover.”',
+    right: '“You left Tuesday’s handover before the night nurse arrived.”',
+    outcome: '2 of 9 answered wrong → a reteach module was inserted at day 6',
+  },
+}
+
+export const PLANS = [
+  {
+    id: 'pilot',
+    name: 'Pilot',
+    price: 0,
+    per: '14 days',
+    blurb: 'One team, one subject, real numbers to take to your boss.',
+    cta: 'Start a pilot',
+    features: ['Up to 15 seats', 'One 7 or 14-day campaign', 'Full manager review', 'Day 7 recall report', 'WhatsApp or Teams'],
+    featured: false,
+  },
+  {
+    id: 'team',
+    name: 'Team',
+    price: 6,
+    per: 'seat / month',
+    blurb: 'For a manager running one habit at a time.',
+    cta: 'Start with 10 seats',
+    features: ['Unlimited campaigns', 'Up to 150 seats', 'Day 7 and day 30 checkpoints', 'Adaptive reteach modules', 'Audit trail and CSV export', 'Two reviewer accounts'],
+    featured: true,
+  },
+  {
+    id: 'company',
+    name: 'Company',
+    price: 4,
+    per: 'seat / month',
+    blurb: 'For people teams running this across departments.',
+    cta: 'Talk to us',
+    features: ['Everything in Team', 'SSO and roster sync', 'Compliance evidence pack', 'Custom lesson library', 'Named onboarding', 'Annual invoicing'],
+    featured: false,
+  },
+] as const
 
 export const FAQ = [
-  { q: 'Does Cramly make things up?', a: 'Cramly answers only from the files you upload and cites the page each answer came from. When something is not in your material, it says so instead of guessing.' },
-  { q: 'Which files can I upload?', a: 'PDF, Word, PowerPoint, plain text and Markdown, plus PNG or JPG photos of notes and whiteboards. Free accounts can upload files up to 25 MB.' },
-  { q: 'Are my notes private?', a: 'Yes. Files are encrypted at rest, visible only to you (or your study group), and never used to train any model. Delete a file and it is gone.' },
-  { q: 'Is it allowed by my school?', a: 'Cramly is a study tool, like flashcards or a tutor. It does not write coursework for you. Check your course rules for exams and graded assignments.' },
-  { q: 'Can I cancel any time?', a: 'Yes. Plans renew monthly or yearly and you can cancel from Settings. Your library stays readable on the free plan.' },
+  {
+    q: 'Why WhatsApp and Teams instead of an app?',
+    a: 'Because the lesson has to arrive where the person already is. A new app is a new habit to build before the learning even starts. Imprint sends a message; the only thing a learner has to do is read it and tap an answer.',
+  },
+  {
+    q: 'Do learners need an account?',
+    a: 'No. Each person gets an invite link that opens their lesson in the browser. Managers sign in; learners never do.',
+  },
+  {
+    q: 'What stops it sending something wrong?',
+    a: 'You do. Every module is a draft until a named reviewer approves it, and the approval is logged with a timestamp. You can edit any sentence before it goes out.',
+  },
+  {
+    q: 'How is recall measured without a test?',
+    a: 'Three questions before day one, the same three at day 7 and day 30. They take under a minute and are part of the lesson, not a separate exam. The report shows the change per person.',
+  },
+  {
+    q: 'What happens if someone answers wrong?',
+    a: 'The sequence adapts. A short reteach module is inserted the next day, keeping the same idea but changing the example. The manager sees why it was added.',
+  },
+  {
+    q: 'How long before we see something?',
+    a: 'The first lesson can be live the same afternoon. A 7-day pilot gives you a day-7 recall number in eight days, which is usually enough to decide whether to expand.',
+  },
 ]
 
-export const ABOUT = {
-  eyebrow: 'About Cramly',
-  title: 'We build the study partner we wanted at 2 a.m. before finals',
-  lede: 'Cramly started in a university library in 2024, when three students got tired of rewriting slides into flashcards. Today it helps students in 140 countries prepare for exams with less stress and more sleep.',
-  values: [
-    { title: 'Your material, not the internet', body: 'Answers come from what you uploaded, with the page number. Studying should make you surer, not more confused.' },
-    { title: 'Learning over shortcuts', body: 'We help you understand and remember. We do not write essays or sit exams for anyone.' },
-    { title: 'Private by design', body: 'Notes are personal. We never sell data or train models on your files.' },
-  ],
-  numbers: [
-    { value: '2024', label: 'founded' },
-    { value: '140', label: 'countries' },
-    { value: '31', label: 'people on the team' },
-  ],
-  contactTitle: 'Say hello',
-  contactLede: 'Questions, school partnerships or press. We answer within two working days.',
-}
-
 export const CTA = {
-  title: 'Your exam is closer than it looks',
-  lede: 'Upload one file and see your study pack in ten seconds. No card needed.',
-  primary: 'Get started free',
-  newsletterTitle: 'Study tips, once a fortnight',
-  newsletterLede: 'Short, research-backed techniques. Unsubscribe whenever you like.',
+  eyebrow: 'Start small',
+  title: 'One team. One subject. Fourteen days.',
+  lede: 'Run a pilot on something your team already knows it should be better at. If the day-7 recall number is not worth showing your leadership team, you have lost two weeks and nothing else.',
+  primary: 'Open the live demo',
+  secondary: 'Talk to us about a pilot',
+  formTitle: 'Request a pilot',
+  formLede: 'Tell us the subject and the team size. We reply within one working day with a draft curriculum.',
 }
 
 export const FOOTER = {
-  blurb: 'The AI study assistant that turns your notes into answers, flashcards and practice tests.',
+  blurb: 'Daily micro-lessons for teams, reviewed by their manager and measured for recall at day 7 and day 30.',
   columns: [
-    { title: 'Product', links: [{ label: 'Features', href: '/#features' }, { label: 'How it works', href: '/#how-it-works' }, { label: 'Pricing', href: '/pricing' }, { label: 'Open the app', href: '/app' }] },
-    { title: 'Company', links: [{ label: 'About', href: '/about' }, { label: 'Contact', href: '/about#contact' }, { label: 'Style guide', href: '/styleguide' }] },
-    { title: 'Account', links: [{ label: 'Log in', href: '/login' }, { label: 'Sign up', href: '/signup' }] },
+    { title: 'Product', links: [{ label: 'How it works', href: '/#how' }, { label: 'The method', href: '/#method' }, { label: 'Evidence', href: '/#evidence' }, { label: 'Pricing', href: '/pricing' }] },
+    { title: 'Company', links: [{ label: 'Talk to us', href: '/#pilot' }, { label: 'Security', href: '/#evidence' }, { label: 'Status', href: '/#evidence' }] },
+    { title: 'Managers', links: [{ label: 'Open the demo', href: '/app' }, { label: 'Manager sign in', href: '/app' }] },
   ],
-  legal: '© 2026 Cramly. Study responsibly.',
+  legal: '© 2026 Imprint. Made for teams who are tired of forgetting.',
 }
 
-export const AUTH = {
-  loginTitle: 'Welcome back',
-  loginLede: 'Pick up where you left off. Your library is waiting.',
-  signupTitle: 'Create your account',
-  signupLede: 'Free forever for one course. Upgrade when your timetable fills up.',
-  aside: 'Students who review with Cramly for 10 minutes a day remember twice as much a week later.',
-}
+export const PILOT_FEATURES = [
+  'Draft curriculum in one working day',
+  'Manager review before anything sends',
+  'Day 7 and day 30 recall numbers',
+  'CSV audit trail for compliance',
+]
