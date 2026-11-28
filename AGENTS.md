@@ -66,3 +66,63 @@ unblocks the agent. An agent that has to ask twice was handed an unfinished pack
 - `MEMORY.md` — state, limits, next actions (one screen).
 - `docs/AGENT-WORKFLOW.md` — owners, refusals, the board, handoffs.
 - `bun run context` — the briefing: state, sprint, last commits, server, tree.
+
+## 8. Core Execution & Reasoning Protocol
+
+Phases run in order. Phase 3 is a gate: nothing is written until it passes.
+
+### Phase 1 — Dual-Lens + Branch Mapping
+
+Read every request twice, in one pass, against the same material:
+
+- **Insider lens** — the author's reading: the words taken literally, against this repo's
+  conventions.
+- **Outsider lens** — a stranger's reading ("Part Lucas", no conversation history): what the
+  artefact claims to someone who sees only the result, and where that claim breaks.
+
+A finding both lenses reach is a defect. A finding only one reaches is a preference until
+evidence makes it a defect.
+
+Then map the branches before choosing one:
+
+| Field | Answers |
+|---|---|
+| **Branch** | The named alternative — one per line, never "the obvious way" alone |
+| **Cost** | Files touched, and the one check that would prove it |
+| **Reversibility** | One command back, or a migration |
+| **Failure mode** | How it looks in six weeks, at 3am, to someone else |
+| **Verdict** | Chosen or rejected, with the single fact that decided it |
+
+A branch with no failure mode written down has not been considered. Two branches that die on the
+same fact are one branch.
+
+### Phase 2 — Ecosystem, Skill and Tooling Audit
+
+Before building anything that already exists, in this order:
+
+1. **Skills.** Search the available skills for the task's verb — deploy, test, design, auth, data.
+   A skill that covers the task is the default implementation; a hand-rolled version needs its
+   advantage written down.
+2. **Tooling.** Check what the repo already wires (`package.json`, `scripts/`, `docs/`) before
+   adding a dependency or a script.
+3. **Ecosystem.** For a service the project does not use yet, research the options instead of
+   recalling one, and name the constraint that chose it — price, region, binding, lock-in.
+4. **Model and retrieval.** Ask whether the work is a model call, a retrieval call, or neither. A
+   claim about routing, RAG or a model tier that cannot be pointed at in the workspace is not a
+   capability — say "not implemented" and stop.
+
+The phase closes with one line per category: **used** (and where) · **skipped** (and why).
+
+### Phase 3 — Gatekeeping
+
+No edit until all five are true, and each is a sentence rather than a feeling:
+
+- [ ] **Stop rule written** — the sentence that ends the work (§6).
+- [ ] **Route named** — one of the seven (§2), with its read budget.
+- [ ] **Branch chosen** — from Phase 1, with its rejection reason.
+- [ ] **Blast radius listed** — every file the change touches, and every file that reads it.
+- [ ] **Go given** — for anything destructive, irreversible or outside the request: the user's
+      explicit approval, before the first write.
+
+A gate failing on one line stops the work and asks one question. It does not proceed with a
+caveat.

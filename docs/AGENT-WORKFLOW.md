@@ -62,6 +62,12 @@ that keeps the other half honest.
 | **Craft** | Shipping anything larger than the question asked, or a change it has not looked at. |
 | **Reality Check** | Signing off a route it has not loaded at 390 px and at 1440 px. |
 
+**Trust & Evidence, operationally.** The evidence bundle for a session is one command:
+`bun run archive` → `/tmp/imprint-workspace.tar.gz`, containing `MANIFEST.sha256` with every file
+hashed. It includes `audit/` even though `.gitignore` excludes it, and that divergence is the
+point: `.gitignore` decides what is committed, the archive decides what an auditor receives. An
+export that drops the screenshots is not evidence, it is a source dump.
+
 ## 4. Handoff contract
 
 Every handoff is a single message containing four things — no standup, no document:

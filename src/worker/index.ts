@@ -80,8 +80,34 @@ app.post('/api/pilot', async (c) => {
 
 app.all('/api/*', (c) => c.json({ error: 'Not found.' }, 404))
 
+/*
+  The workspace backup. It is an asset in `public/`, served through a route so the
+  response carries a filename and an attachment disposition instead of letting the
+  browser guess. Built by `bun run archive`; it excludes itself from its own tree.
+*/
+app.get('/download/workspace.tar.gz', async (c) => {
+  const asset = await c.env.ASSETS.fetch(new URL('/imprint-workspace.tar.gz', c.req.url))
+  if (!asset.ok) return c.json({ error: 'No archive built. Run `bun run archive`.' }, 404)
+  return new Response(asset.body, {
+    headers: {
+      'content-type': 'application/gzip',
+      'content-disposition': 'attachment; filename="imprint-workspace.tar.gz"',
+      'cache-control': 'public, max-age=300',
+    },
+  })
+})
+
 // Everything else is the SPA: the asset binding answers index.html for
 // unknown paths, so deep links and reloads land on the right page.
+
+
+
+
+
+
+
+
+
 app.get('*', (c) => c.env.ASSETS.fetch(c.req.raw))
 
 export default app

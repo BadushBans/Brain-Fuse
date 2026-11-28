@@ -72,6 +72,11 @@ never leaves the server), `POST /api/pilot`.
 
 Before work: `bun run route "the task"` — route, first call, budget, stop rule.
 
+`bun run archive` builds `/tmp/imprint-workspace.tar.gz` from the manifest in
+`scripts/archive.sh`. `audit/` is **included** although `.gitignore` drops it: `.gitignore`
+decides what is committed, the archive decides what an auditor receives. The script extracts and
+diffs on every run, because a tar writing a file it is reading still exits 0.
+
 ## 6. Limits (say them out loud)
 
 - No channel is wired: no Meta business, no Azure bot, no provider keys. Delivery is modelled
@@ -85,6 +90,7 @@ Before work: `bun run route "the task"` — route, first call, budget, stop rule
 - **S1** — Rebuilt the starter as Imprint: tokens, copy, marketing, manager console, worker routes.
 - **S2** — Memory + plan; three-persona audit; fixed mobile overflow, hero overlap, unstable ids and the fake sign-off gate; added learner surface, provenance, print CSS, skip link.
 - **S4** — Protocol instead of improvisation: `AGENTS.md` (route / budget / stop rule, the root-cause ladder, the delegation packet), `bun run route`, a refusal per agent, and the board B1–B6 with B1/B3/B4 unblocked. Trigger: a 100 KB archive task took four read rounds and duplicated the repo.
+- **S5** — Backup as a committed manifest, not a one-liner: `scripts/archive.sh` includes `audit/` (review evidence, not commit material), embeds `MANIFEST.sha256`, and extract-diffs every run; `/download/workspace.tar.gz` serves it with an attachment disposition from the published preview.
 - **S3** — Recipe v3.1.0 (7 layers, seeded angles, rotated answers), 7-adapter channel registry with `/api/channels` + `/api/recipe`, Observer agent and `/app/atlas`, memory rewritten for low-cost upkeep, docs for workflow/recipe/design/channels. The Observer found and we fixed three of S3's own defects: a non-coprime stride repeating titles, a fixed answer position in the seeded campaign, and the owner counted as an audit orphan.
 
 ## 8. Next actions (ordered)
