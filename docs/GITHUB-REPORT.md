@@ -14,7 +14,7 @@ a backlog: the board lives in `docs/AGENT-WORKFLOW.md` §7, state lives in `MEMO
 |---|---|
 | Working tree | clean (`git status --porcelain` empty) |
 | Files tracked | **76** |
-| Head | `b10dd32 Add project files from Freebuff` |
+| Head | `git log -1` — this file ships inside the commit it describes, so a pinned SHA would be stale the moment it is written |
 | Push to `main` | **up to date** — the remote already holds this commit |
 | Ignored on purpose | `audit/` (10 review PNGs), `node_modules/`, `dist/`, `.wrangler/`, `.dev.vars*`, `*.log` |
 
