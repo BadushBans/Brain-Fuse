@@ -206,40 +206,40 @@ export function Home() {
 
       {/* ---------------------------------------------------------- review */}
       <section className="py-20 md:py-28">
-        <Container className="grid gap-10 rounded-[26px] bg-[#16171b] p-8 text-[#f3efe4] sm:p-12 lg:grid-cols-[1fr_0.95fr] lg:items-center">
+        <Container className="grid gap-10 rounded-[26px] bg-review p-8 text-review-fg sm:p-12 lg:grid-cols-[1fr_0.95fr] lg:items-center">
           <div>
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#b9b3a4]">{REVIEW.eyebrow}</p>
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-review-faint">{REVIEW.eyebrow}</p>
             <h2 className="mt-4 max-w-[14ch] text-[clamp(30px,3.6vw,46px)] leading-[0.98] tracking-[-0.03em]">{REVIEW.title}</h2>
-            <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-[#c9c3b6]">{REVIEW.lede}</p>
+            <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-review-quiet">{REVIEW.lede}</p>
             <ul className="mt-7 grid gap-3">
               {REVIEW.points.map((p) => (
-                <li key={p} className="flex items-start gap-3 text-[13.5px] leading-relaxed text-[#d8d2c4]">
-                  <Check className="mt-0.5 size-4 shrink-0 text-[#a8a2ff]" strokeWidth={2.5} aria-hidden />
+                <li key={p} className="flex items-start gap-3 text-[13.5px] leading-relaxed text-review-soft">
+                  <Check className="mt-0.5 size-4 shrink-0 text-review-accent" strokeWidth={2.5} aria-hidden />
                   {p}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="rounded-[18px] bg-[#fffdf8] p-5 text-[#16171b] shadow-float">
-            <div className="flex items-center justify-between border-b border-[rgb(22_23_27/0.12)] pb-3">
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#868a91]">Curriculum review</p>
-              <span className="rounded-full bg-[rgb(53_56_184/0.08)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#3033a8]">21 modules</span>
+          <div className="rounded-[18px] bg-panel p-5 text-fg shadow-float">
+            <div className="flex items-center justify-between border-b border-line-strong pb-3">
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">Curriculum review</p>
+              <span className="rounded-full bg-leaf-soft px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-leaf-text">21 modules</span>
             </div>
             {[
               { day: 'Day 4', title: 'Ask before you assert', state: 'Approved' },
               { day: 'Day 5', title: 'Repair is a separate conversation', state: 'Approved' },
               { day: 'Day 6', title: 'Close with a commitment', state: 'In review' },
             ].map((row) => (
-              <div key={row.day} className="flex items-center gap-3 border-b border-[rgb(22_23_27/0.08)] py-3 last:border-0">
-                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#b45309]">{row.day}</span>
+              <div key={row.day} className="flex items-center gap-3 border-b border-line py-3 last:border-0">
+                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-day">{row.day}</span>
                 <span className="min-w-0 flex-1 truncate text-[13px]">{row.title}</span>
-                <span className={row.state === 'Approved' ? 'rounded-full bg-[rgb(53_56_184/0.08)] px-2 py-1 text-[10.5px] text-[#3033a8]' : 'rounded-full bg-[rgb(180_83_9/0.1)] px-2 py-1 text-[10.5px] text-[#b45309]'}>{row.state}</span>
+                <span className={row.state === 'Approved' ? 'rounded-full bg-leaf-soft px-2 py-1 text-[10.5px] text-leaf-text' : 'rounded-full bg-day-soft px-2 py-1 text-[10.5px] text-day'}>{row.state}</span>
               </div>
             ))}
-            <div className="mt-4 flex items-start gap-2 rounded-lg bg-[#f6f4ee] p-3">
-              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#3033a8]" aria-hidden />
-              <p className="text-[11.5px] leading-relaxed text-[#5b5f68]">
-                Signed off by <span className="font-medium text-[#16171b]">Maya Andersen</span>, Head of Operations · 11 Mar 09:41. Every approval is recorded in the audit trail.
+            <div className="mt-4 flex items-start gap-2 rounded-lg bg-bg p-3">
+              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-leaf-text" aria-hidden />
+              <p className="text-[11.5px] leading-relaxed text-muted">
+                Signed off by <span className="font-medium text-fg">Maya Andersen</span>, Head of Operations · 11 Mar 09:41. Every approval is recorded in the audit trail.
               </p>
             </div>
           </div>
@@ -360,7 +360,7 @@ export function Home() {
 }
 
 function Bar({ label, value, tone }: { label: string; value: number; tone: 'muted' | 'leaf' | 'day' }) {
-  const fill = tone === 'leaf' ? 'bg-leaf' : tone === 'day' ? 'bg-day' : 'bg-[#c9c3b6]'
+  const fill = tone === 'leaf' ? 'bg-leaf' : tone === 'day' ? 'bg-day' : 'bg-track'
   return (
     <div>
       <div className="flex items-baseline justify-between">

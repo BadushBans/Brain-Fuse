@@ -43,6 +43,30 @@
   --color-amber: #92600f;
   --color-amber-soft: rgb(146 96 15 / 0.09);
 
+  /* Success is functional feedback, not a brand accent: it appears only in the
+     learner's recall card, where "correct" must not depend on reading the copy. */
+  --color-success: #1f7a4d;
+  --color-success-soft: #eaf6ef;
+
+  /* The chat wallpaper behind the learner card, per adapter. */
+  --color-chat-whatsapp: #efeae2;
+  --color-chat-default: #f1f0fb;
+
+  /* The dark curriculum-review panel on the landing page. */
+  --color-review: #16171b;
+  --color-review-fg: #f3efe4;
+  --color-review-soft: #d8d2c4;
+  --color-review-quiet: #c9c3b6;
+  --color-review-faint: #b9b3a4;
+  --color-review-accent: #a8a2ff;
+
+  /* A bar with no semantic tone, and the two solid button hover states. */
+  --color-track: #c9c3b6;
+  --color-btn-paper-hover: #26272d;
+  --color-btn-glass-hover: #ffffff;
+  --color-gradient-ink: #26262c;
+  --color-paper-white: #ffffff;
+
   --radius-control: 10px;
   --radius-pill: 999px;
   --radius-card: 18px;
@@ -182,16 +206,16 @@
   .btn-xl { height: 58px; padding: 0 30px; font-size: 16px; border-radius: 16px; }
 
   .btn-paper { background: var(--color-ink); color: var(--color-paper); box-shadow: var(--shadow-button); }
-  .btn-paper:hover:not(:disabled), .btn-paper[data-force='hover'] { background: #26272d; }
+  .btn-paper:hover:not(:disabled), .btn-paper[data-force='hover'] { background: var(--color-btn-paper-hover); }
 
-  .btn-leaf { background: var(--color-indigo); color: #fff; box-shadow: var(--shadow-glow); }
+  .btn-leaf { background: var(--color-indigo); color: var(--color-paper-white); box-shadow: var(--shadow-glow); }
   .btn-leaf:hover:not(:disabled), .btn-leaf[data-force='hover'] { background: var(--color-leaf-hover); }
 
   .btn-tint { background: var(--color-indigo-soft); color: var(--color-leaf-text); border-color: rgb(53 56 184 / 0.18); }
   .btn-tint:hover:not(:disabled), .btn-tint[data-force='hover'] { background: rgb(53 56 184 / 0.14); border-color: rgb(53 56 184 / 0.3); }
 
   .btn-glass { background: var(--color-panel); color: var(--color-fg); border-color: var(--color-line-strong); box-shadow: 0 1px 2px rgb(22 23 27 / 0.04); }
-  .btn-glass:hover:not(:disabled), .btn-glass[data-force='hover'] { background: #fff; border-color: rgb(22 23 27 / 0.32); }
+  .btn-glass:hover:not(:disabled), .btn-glass[data-force='hover'] { background: var(--color-btn-glass-hover); border-color: rgb(22 23 27 / 0.32); }
 
   .btn-ghost { background: transparent; color: var(--color-soft); }
   .btn-ghost:hover:not(:disabled), .btn-ghost[data-force='hover'] { background: rgb(22 23 27 / 0.05); color: var(--color-fg); }
@@ -263,7 +287,7 @@
   }
 
   .text-gradient-leaf {
-    background: linear-gradient(180deg, #26262c 0%, #3538b8 130%);
+    background: linear-gradient(180deg, var(--color-gradient-ink) 0%, var(--color-indigo) 130%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -285,7 +309,7 @@
 /* The recall report and audit trail get printed or saved as PDF and forwarded,
    so the frame drops out and the numbers keep the page. */
 @media print {
-  body { background: #fff; }
+  body { background: var(--color-paper-white); }
   aside,
   nav[aria-label='Workspace'],
   header.sticky,

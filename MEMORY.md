@@ -51,7 +51,7 @@ an LMS.
 | Channels | `src/lib/channels.ts` — 7 adapters declared, **0 connected** (labelled) |
 | Observer | `src/lib/observer.ts` + `/app/atlas` — loops, stalls, unsupported claims |
 | Persistence | `localStorage` `cramly:workspace-v1`; no auth, no DB, no model key |
-| Checks | `bun run typecheck`, `bun run build` — both green at session 3 |
+| Checks | `bun run typecheck`, `bun run build`, `bun run tokens` — green at session 6 |
 
 **Docs index:** `docs/AGENT-WORKFLOW.md` (owners, sprints, handoffs) · `docs/RECIPE.md` (the
 method and its moat) · `docs/DESIGN-SYSTEM.md` (tokens, psychology per surface) ·
@@ -91,6 +91,7 @@ diffs on every run, because a tar writing a file it is reading still exits 0.
 - **S2** — Memory + plan; three-persona audit; fixed mobile overflow, hero overlap, unstable ids and the fake sign-off gate; added learner surface, provenance, print CSS, skip link.
 - **S4** — Protocol instead of improvisation: `AGENTS.md` (route / budget / stop rule, the root-cause ladder, the delegation packet), `bun run route`, a refusal per agent, and the board B1–B6 with B1/B3/B4 unblocked. Trigger: a 100 KB archive task took four read rounds and duplicated the repo.
 - **S5** — Backup as a committed manifest, not a one-liner: `scripts/archive.sh` includes `audit/` (review evidence, not commit material), embeds `MANIFEST.sha256`, and extract-diffs every run; `/download/workspace.tar.gz` serves it with an attachment disposition from the published preview.
+- **S6** — Tokenised the last 52 raw hex values, added `success`/`chat-*`/`review-*`/`track` tokens and a `bun run tokens` guard; pushed the tree to `BadushBans/Brain-Fuse` (`b10dd32` already on `main`). Remaining gap: production has never been deployed.
 - **S3** — Recipe v3.1.0 (7 layers, seeded angles, rotated answers), 7-adapter channel registry with `/api/channels` + `/api/recipe`, Observer agent and `/app/atlas`, memory rewritten for low-cost upkeep, docs for workflow/recipe/design/channels. The Observer found and we fixed three of S3's own defects: a non-coprime stride repeating titles, a fixed answer position in the seeded campaign, and the owner counted as an audit orphan.
 
 ## 8. Next actions (ordered)

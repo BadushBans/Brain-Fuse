@@ -30,7 +30,7 @@ export function LessonMessage({ module: m, channel, totalDays, className }: { mo
         <div className="rounded-[14px] rounded-tl-[4px] bg-white p-4 shadow-sm">
           <p className="font-display text-[19px] leading-snug tracking-[-0.015em]">{m.title}</p>
           <p className="mt-3 text-[13.5px] leading-relaxed text-soft">{m.hook}</p>
-          <p className="mt-3 border-l-2 border-[#3538b8] pl-3 text-[13.5px] font-medium leading-relaxed">{m.idea}</p>
+          <p className="mt-3 border-l-2 border-leaf pl-3 text-[13.5px] font-medium leading-relaxed">{m.idea}</p>
           <p className="mt-3 text-[13.5px] leading-relaxed text-muted">{m.story}</p>
           <p className="mt-3 text-[13px] italic leading-relaxed text-muted">{m.comparison}</p>
           <p className="mt-3 text-[12.5px] text-faint">{m.thread}</p>
@@ -46,7 +46,7 @@ export function LessonMessage({ module: m, channel, totalDays, className }: { mo
           <ul className="mt-3 grid gap-1.5">
             {m.recall.options.map((o, i) => (
               <li key={o}>
-                <span className={cx('flex items-start gap-2 rounded-lg border px-2.5 py-2 text-[12.5px] leading-snug', i === m.recall.answer ? 'border-[#3538b8]/30 bg-leaf-soft text-soft' : 'border-line bg-panel-2 text-muted')}>
+                <span className={cx('flex items-start gap-2 rounded-lg border px-2.5 py-2 text-[12.5px] leading-snug', i === m.recall.answer ? 'border-leaf/30 bg-leaf-soft text-soft' : 'border-line bg-panel-2 text-muted')}>
                   <span className="mt-0.5 grid size-3.5 shrink-0 place-items-center rounded-full border border-line-strong">
                     {i === m.recall.answer && <Check className="size-2.5 text-leaf-text" strokeWidth={3} />}
                   </span>

@@ -14,6 +14,8 @@ matches no row, the route in `AGENTS.md` §2 is the whole method.
 | Port to Workers / choose an adapter | `ship` | `nextjs-on-cloudflare` | Only if the app leaves Vite; researched, not adopted |
 | Judge a UI change against the guidelines | `review` | `web-design-guidelines` | Findings for `docs/DESIGN-SYSTEM.md`, not taste |
 | Design one screen that reads as intentional | `build` | `frontend-design` | Tokens and type in `src/styles.css` |
+| Tokens, colour, component states | `build` | `design-system` | `src/styles.css` (`@theme`) and `scripts/check-tokens.sh` |
+| Isolate a branch before a risky change | `build` | `using-git-worktrees` | Already isolated: this chat's checkout is a linked worktree, so no new one is created |
 | Draw a module boundary / deep interface | `build` | `codebase-design` | `src/lib/imprint.ts` is the file this exists for |
 | A decision that is expensive to get wrong | `fix` | `doubt-driven-development` | `src/lib/recipe.ts`, metrics, `src/shared/validate.ts` |
 | Confirm an API or library fact | `research` | `source-driven-development` | Before any dependency is added |

@@ -10,6 +10,7 @@
     "context": "bash scripts/context.sh",
     "route": "bash scripts/route.sh",
     "archive": "bash scripts/archive.sh",
+    "tokens": "bash scripts/check-tokens.sh",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

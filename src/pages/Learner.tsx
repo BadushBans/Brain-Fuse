@@ -90,7 +90,7 @@ export function Learner({ campaignId, moduleId }: { campaignId: string; moduleId
           Learner view · {campaign.subject} · day {lesson.day} of {campaign.modules.length}
         </p>
 
-        <div className={campaign.channel === 'whatsapp' ? 'mt-4 rounded-[18px] bg-[#efeae2] p-3' : 'mt-4 rounded-[18px] bg-[#f1f0fb] p-3'}>
+        <div className={campaign.channel === 'whatsapp' ? 'mt-4 rounded-[18px] bg-chat-whatsapp p-3' : 'mt-4 rounded-[18px] bg-chat-default p-3'}>
           <LessonCard lesson={lesson} campaign={campaign} speaking={speaking} onNarrate={narrate} />
           <RecallCard
             lesson={lesson}
@@ -134,7 +134,7 @@ function LessonCard({ lesson, campaign, speaking, onNarrate }: { lesson: Module;
 
       <h1 className="mt-3 font-display text-[24px] leading-tight tracking-[-0.02em]">{lesson.title}</h1>
       <p className="mt-3 text-[14px] leading-relaxed text-soft">{lesson.hook}</p>
-      <p className="mt-3 border-l-2 border-[#3538b8] pl-3 text-[14px] font-medium leading-relaxed">{lesson.idea}</p>
+      <p className="mt-3 border-l-2 border-leaf pl-3 text-[14px] font-medium leading-relaxed">{lesson.idea}</p>
       <p className="mt-3 text-[14px] leading-relaxed text-muted">{lesson.story}</p>
       <p className="mt-3 text-[13.5px] italic leading-relaxed text-muted">{lesson.comparison}</p>
       <p className="mt-3 text-[12.5px] text-faint">{lesson.thread}</p>
@@ -172,10 +172,10 @@ function RecallCard({
           const isAnswer = i === lesson.recall.answer
           const state = !submitted
             ? selected
-              ? ' border-[#3538b8] bg-leaf-soft'
+              ? ' border-leaf bg-leaf-soft'
               : ' border-line bg-panel-2 hover:border-line-strong'
             : isAnswer
-              ? ' border-[#1f7a4d]/40 bg-[#eaf6ef]'
+              ? ' border-success/40 bg-success-soft'
               : selected
                 ? ' border-danger/35 bg-danger-soft'
                 : ' border-line bg-panel-2 opacity-70'
@@ -191,9 +191,9 @@ function RecallCard({
             >
               <span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border border-line-strong">
                 {submitted && isAnswer ? (
-                  <Check className="size-2.5 text-[#1f7a4d]" strokeWidth={3} aria-hidden />
+                  <Check className="size-2.5 text-success" strokeWidth={3} aria-hidden />
                 ) : selected ? (
-                  <span className="size-2 rounded-full bg-[#3538b8]" />
+                  <span className="size-2 rounded-full bg-leaf" />
                 ) : null}
               </span>
               {option}
@@ -208,11 +208,11 @@ function RecallCard({
         </button>
       ) : (
         <div
-          className={`mt-3 rounded-xl border px-3 py-3 ${right ? 'border-[#1f7a4d]/30 bg-[#eaf6ef]' : 'border-day/30 bg-day-soft'}`}
+          className={`mt-3 rounded-xl border px-3 py-3 ${right ? 'border-success/30 bg-success-soft' : 'border-day/30 bg-day-soft'}`}
           role="status"
         >
           <p className="flex items-center gap-2 text-[13px] font-medium">
-            {right ? <CheckCircle2 className="size-4 text-[#1f7a4d]" aria-hidden /> : <CircleAlert className="size-4 text-day" aria-hidden />}
+            {right ? <CheckCircle2 className="size-4 text-success" aria-hidden /> : <CircleAlert className="size-4 text-day" aria-hidden />}
             {right ? 'Right. That is the one.' : 'Not quite — here is the idea again.'}
           </p>
           <p className="mt-1.5 text-[13px] leading-relaxed text-soft">{lesson.recall.why}</p>
@@ -241,7 +241,7 @@ function DayRail({ modules, current }: { modules: Module[]; current: number }) {
               title={`Day ${m.day}: ${m.title}`}
               className={`grid size-7 place-items-center rounded-md border font-mono text-[10px] ${
                 here
-                  ? 'border-[#3538b8] bg-[#3538b8] text-white'
+                  ? 'border-leaf bg-leaf text-white'
                   : done
                     ? 'border-line bg-panel text-muted'
                     : m.adaptive

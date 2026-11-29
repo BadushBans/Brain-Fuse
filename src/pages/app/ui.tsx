@@ -43,7 +43,7 @@ export function Stat({ label, value, sub, tone = 'neutral' }: { label: string; v
 }
 
 export function Bar({ value, tone = 'leaf', className }: { value: number; tone?: 'leaf' | 'day' | 'muted'; className?: string }) {
-  const fill = tone === 'leaf' ? 'bg-leaf' : tone === 'day' ? 'bg-day' : 'bg-[#c9c3b6]'
+  const fill = tone === 'leaf' ? 'bg-leaf' : tone === 'day' ? 'bg-day' : 'bg-track'
   return (
     <div className={cx('h-1.5 overflow-hidden rounded-full bg-raised', className)} aria-hidden>
       <div className={cx('h-full rounded-full', fill)} style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />

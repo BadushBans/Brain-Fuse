@@ -29,8 +29,15 @@ Three supporting rules that keep it coherent:
 only for ≥11px mono labels where it still clears 4.5:1 on panel.
 
 **Colour — semantics.** Action `indigo #3538b8` (hover `#2b2ea0`); needs-human `day #b45309`;
-destructive `danger #b42318`; success uses action indigo with a soft tint rather than a second
-green, because green is not in the brand's voice.
+destructive `danger #b42318`. Brand surfaces never use a second green: green is not in the
+brand's voice. The one exception is **`success`** (`#1f7a4d`, soft `#eaf6ef`), used only in the
+learner's recall card, where "correct" is a functional signal that must not depend on reading
+the copy. It never appears on a marketing surface.
+
+**Colour — supporting surfaces.** `review` (`#16171b` with `review-fg/-soft/-quiet/-faint/-accent`)
+is the dark curriculum-review panel on the landing page; `chat-whatsapp` / `chat-default` are the
+wallpapers behind the learner card, one per adapter; `track` is a bar with no semantic tone.
+Every one of these is a token, not a value in a component.
 
 **Shape.** Control 10px, card 18px, panel 24px, pill 999px; squircled corners via
 `corner-shape` where supported. Radii are a hierarchy device: the closer to an action, the
@@ -86,6 +93,7 @@ at the close of a difficult conversation (implementation intention).
 | S2 | Mobile table fix (`min-w-0`), hero stat card restacked, print CSS, skip link | Three real defects from the persona audit |
 | S3 | Channel-aware lesson chrome (accent, avatar, read-receipt state per adapter); recipe fingerprint in the campaign header; Atlas surface; disabled-state contrast | Channels are now plural, so the mock must not look WhatsApp-only; provenance belongs where the decision is made |
 | S3 | Mono labels for fingerprints and route names | Provenance should be findable at a glance and clearly distinct from marketing copy |
+| S6 | Every raw hex removed from components; `success`, `chat-*`, `review-*` and `track` added as tokens; `bun run tokens` guards the rule | 52 hardcoded values meant the token layer was the source of truth in name only — a retheme would have missed the landing review panel and the learner card |
 
 ## 6. Rules for the next change
 
