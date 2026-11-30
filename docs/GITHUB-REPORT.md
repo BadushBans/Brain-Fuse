@@ -26,7 +26,7 @@ remote tree renders — only a browser check on GitHub would prove that.
 
 | Area | Files |
 |---|---|
-| Root | `README.md`, `AGENTS.md`, `MEMORY.md`, `1.MD`, `package.json`, `bun.lock`, `tsconfig.json`, `vite.config.ts`, `wrangler.jsonc`, `deploy.json`, `index.html`, `.gitignore` |
+| Root | `README.md`, `AGENTS.md`, `MEMORY.md`, `package.json`, `bun.lock`, `tsconfig.json`, `vite.config.ts`, `wrangler.jsonc`, `deploy.json`, `index.html`, `.gitignore` |
 | Docs | `AGENT-WORKFLOW.md`, `RECIPE.md`, `DESIGN-SYSTEM.md`, `CHANNELS.md`, `PRODUCT-PLAN.md`, `SKILLS.md`, `GITHUB-REPORT.md` |
 | Scripts | `archive.sh`, `check-tokens.sh`, `context.sh`, `dev-preview.sh`, `postbuild.mjs`, `route.sh` |
 | App | `src/App.tsx`, `content.ts`, `main.tsx`, `styles.css` |
@@ -34,7 +34,7 @@ remote tree renders — only a browser check on GitHub would prove that.
 | `src/pages` | `Home`, `Learner`, `NotFound`, `Pricing` + `app/` (10 files) |
 | `src/components` | 13 components |
 | `src/sections`, `src/shared`, `src/worker` | `Footer`, `Nav` · `validate.ts` · `worker/index.ts` |
-| `public` | `favicon.svg`, 7 WebP images, `imprint-workspace.tar.gz` |
+| `public` | `favicon.svg`, 7 WebP images |
 
 ## 3. What is deliberately *not* in Git
 
@@ -44,9 +44,10 @@ remote tree renders — only a browser check on GitHub would prove that.
 | `node_modules/`, `dist/`, `.wrangler/` | Build output and dependencies, rebuilt from `bun.lock` | `bun install --frozen-lockfile` · `bun run build` |
 | `.dev.vars*` | Secrets never enter the repo | Set values in Sites → Secrets |
 
-`public/imprint-workspace.tar.gz` **is** tracked (6.6 MB) because the published site serves it at
-`/download/workspace.tar.gz`. It is a snapshot: regenerate it with `bun run archive` and re-copy to
-`public/` whenever the tree changes, or the download drifts from the source.
+The workspace archive is **no longer tracked or served**. `1.MD` and
+`public/imprint-workspace.tar.gz` were removed, `/download/workspace.tar.gz` was removed from the
+Worker, and `.gitignore` keeps both from returning. `bun run archive` still builds a snapshot, but
+it writes to `/tmp/` only — a backup never goes back into the repository or the public site.
 
 ## 4. Hosting state (not stored in Git)
 

@@ -9,3 +9,7 @@ dist
 
 # Local browser-audit screenshots (regenerate with the playwright sweep)
 /audit/
+
+# Local working files: never committed, never served.
+1.MD
+/public/*.tar.gz
